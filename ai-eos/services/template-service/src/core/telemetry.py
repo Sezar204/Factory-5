@@ -10,7 +10,12 @@ from .config import settings
 
 def setup_telemetry(app: FastAPI):
     """Setup OpenTelemetry tracing."""
-    
+
+    # Allow disabling telemetry entirely (tests, minimal environments).
+    import os
+    if os.environ.get("DISABLE_TELEMETRY", "").lower() in ("1", "true", "yes"):
+        return None
+
     # إنشاء TracerProvider
     provider = TracerProvider()
     

@@ -8,6 +8,7 @@ from src.domain.models.events import (
 )
 
 
+@pytest.mark.asyncio
 async def test_event_bus():
     """Test event bus functionality."""
     received_events = []
@@ -15,8 +16,8 @@ async def test_event_bus():
     async def test_handler(event):
         received_events.append(event.event_type)
 
-    # Register test handler
-    event_bus.register("test.event", test_handler)
+    # Register test handler for the event type we are about to publish
+    event_bus.register("decision.created", test_handler)
 
     # Create test event
     event = DecisionCreatedEvent(
@@ -30,11 +31,14 @@ async def test_event_bus():
     # Publish event
     await event_bus.publish(event)
 
-    # Check that event was received
-    assert "test.event" in [e.event_type for e in event_bus.get_outbox_events()]
+    # Check that the event was stored in the outbox
+    assert "decision.created" in [e.event_type for e in event_bus.get_outbox_events()]
 
     # Process outbox
     processed = await event_bus.process_outbox()
 
-    # Check that event was processed
+    # Check that events were processed
     assert len(processed) > 0
+
+    # Check that the registered handler actually received the event
+    assert "decision.created" in received_events

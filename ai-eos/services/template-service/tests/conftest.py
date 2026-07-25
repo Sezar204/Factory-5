@@ -1,3 +1,16 @@
+import os
+import tempfile
+
+# --- Test database ---------------------------------------------------------
+# Force an isolated, file-backed SQLite database for the whole test session.
+# Environment variables take precedence over the local .env file, so this
+# also makes the suite deterministic on machines where .env points at
+# PostgreSQL. Must run before any `src.*` import (settings load at import).
+_TEST_DB_PATH = os.path.join(tempfile.mkdtemp(prefix="ai_eos_test_"), "test.db")
+os.environ["DATABASE_URL"] = f"sqlite:///{_TEST_DB_PATH}"
+os.environ.setdefault("AI_MOCK_MODE", "true")
+os.environ.setdefault("DISABLE_TELEMETRY", "true")
+
 import pytest
 from fastapi.testclient import TestClient
 from src.api.main import app

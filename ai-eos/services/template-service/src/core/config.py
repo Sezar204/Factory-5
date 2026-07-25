@@ -18,8 +18,11 @@ class Settings(BaseSettings):
     port: int = Field(8001, env="PORT")
     
     # Database
+    # Local development defaults to a file-backed SQLite database so the
+    # service (and the test suite) runs without a Postgres server. Production
+    # deployments set DATABASE_URL explicitly (see docker-compose.prod.yml).
     database_url: str = Field(
-        "postgresql://ai_eos:ai_eos_dev@localhost:5432/ai_eos",
+        "sqlite:///./ai_eos.db",
         env="DATABASE_URL"
     )
     

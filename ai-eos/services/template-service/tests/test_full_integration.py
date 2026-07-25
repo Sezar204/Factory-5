@@ -18,6 +18,21 @@ from uuid import uuid4
 # إعدادات الاختبار
 BASE_URL = "http://localhost:8001"
 
+
+def _server_available() -> bool:
+    """Check whether a live server is running (these tests require one)."""
+    try:
+        response = requests.get(f"{BASE_URL}/health", timeout=2)
+        return response.status_code == 200
+    except Exception:
+        return False
+
+
+pytestmark = pytest.mark.skipif(
+    not _server_available(),
+    reason="Requires a live server running at http://localhost:8001",
+)
+
 # بيانات تسجيل الدخول الافتراضية
 TEST_USERNAME = "admin"
 TEST_PASSWORD = "admin123"

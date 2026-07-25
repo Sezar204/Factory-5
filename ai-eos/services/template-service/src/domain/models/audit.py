@@ -1,12 +1,12 @@
 from datetime import datetime
 from typing import Optional, Dict, Any, List
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from uuid import UUID, uuid4
 
 
 class AuditLog(BaseModel):
     """Audit log entry."""
-    id: UUID = uuid4()
+    id: UUID = Field(default_factory=uuid4)
     factory_id: UUID
     user_id: str
     user_roles: List[str] = []
@@ -20,13 +20,13 @@ class AuditLog(BaseModel):
     session_id: Optional[str] = None
     correlation_id: Optional[str] = None
     causation_id: Optional[str] = None
-    timestamp: datetime = datetime.utcnow()
+    timestamp: datetime = Field(default_factory=datetime.utcnow)
     metadata: Dict[str, Any] = {}
 
 
 class EntityVersion(BaseModel):
     """Entity version snapshot."""
-    id: UUID = uuid4()
+    id: UUID = Field(default_factory=uuid4)
     entity_type: str
     entity_id: str
     version: int
@@ -35,7 +35,7 @@ class EntityVersion(BaseModel):
     changed_by: str
     change_reason: Optional[str] = None
     import_batch_id: Optional[str] = None
-    created_at: datetime = datetime.utcnow()
+    created_at: datetime = Field(default_factory=datetime.utcnow)
 
 
 class AuditRepository:

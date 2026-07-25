@@ -1,10 +1,10 @@
 from datetime import datetime
 from typing import Optional, Any
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from uuid import UUID, uuid4
 
 class EntityVersion(BaseModel):
-    id: UUID = uuid4()
+    id: UUID = Field(default_factory=uuid4)
     entity_type: str
     entity_id: str
     version: int
@@ -13,7 +13,7 @@ class EntityVersion(BaseModel):
     changed_by: str
     change_reason: Optional[str] = None
     import_batch_id: Optional[str] = None
-    created_at: datetime = datetime.utcnow()
+    created_at: datetime = Field(default_factory=datetime.utcnow)
 
 class VersioningService:
     def __init__(self):

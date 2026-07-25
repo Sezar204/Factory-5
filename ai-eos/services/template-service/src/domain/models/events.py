@@ -1,17 +1,17 @@
 from datetime import datetime
 from typing import Optional, Dict, Any
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from uuid import UUID, uuid4
 
 
 class DomainEvent(BaseModel):
     """Base domain event."""
-    id: UUID = uuid4()
+    id: UUID = Field(default_factory=uuid4)
     event_type: str
     aggregate_id: str
     aggregate_type: str
     payload: Dict[str, Any]
-    occurred_at: datetime = datetime.utcnow()
+    occurred_at: datetime = Field(default_factory=datetime.utcnow)
     version: int = 1
     correlation_id: Optional[str] = None
     causation_id: Optional[str] = None
@@ -20,14 +20,14 @@ class DomainEvent(BaseModel):
 
 class OutboxEvent(BaseModel):
     """Outbox event for reliable publishing."""
-    id: UUID = uuid4()
+    id: UUID = Field(default_factory=uuid4)
     event_type: str
     aggregate_id: str
     aggregate_type: str
     payload: Dict[str, Any]
     correlation_id: Optional[str] = None
     causation_id: Optional[str] = None
-    created_at: datetime = datetime.utcnow()
+    created_at: datetime = Field(default_factory=datetime.utcnow)
     processed_at: Optional[datetime] = None
     retry_count: int = 0
     error_message: Optional[str] = None
@@ -35,13 +35,13 @@ class OutboxEvent(BaseModel):
 
 class InboxEvent(BaseModel):
     """Inbox event for duplicate detection."""
-    id: UUID = uuid4()
+    id: UUID = Field(default_factory=uuid4)
     event_type: str
     aggregate_id: str
     payload: Dict[str, Any]
     correlation_id: Optional[str] = None
     causation_id: Optional[str] = None
-    received_at: datetime = datetime.utcnow()
+    received_at: datetime = Field(default_factory=datetime.utcnow)
     processed_at: Optional[datetime] = None
     processed: bool = False
 

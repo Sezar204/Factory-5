@@ -63,7 +63,9 @@ export default function FactoryDashboard() {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    fetch(`http://localhost:8001/api/v1/factories/${factoryId}`)
+    const token = localStorage.getItem('access_token');
+    const headers: HeadersInit = token ? { 'Authorization': `Bearer ${token}` } : {};
+    fetch(`http://localhost:8001/api/v1/factories/${factoryId}`, { headers })
       .then(res => {
         if (!res.ok) throw new Error('Factory not found');
         return res.json();

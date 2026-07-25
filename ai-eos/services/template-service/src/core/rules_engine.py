@@ -1,7 +1,7 @@
 import logging
 from typing import List, Dict, Any, Optional
 from datetime import datetime
-from uuid import uuid4
+from uuid import UUID, uuid4
 
 from src.domain.models.rules import (
     Rule,

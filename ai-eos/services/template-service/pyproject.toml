@@ -19,9 +19,15 @@ dependencies = [
     "opentelemetry-api>=1.20.0",
     "opentelemetry-sdk>=1.20.0",
     "opentelemetry-instrumentation-fastapi>=0.41b0",
+    "opentelemetry-instrumentation-sqlalchemy>=0.41b0",
     "python-jose[cryptography]>=3.3.0",
     "passlib[bcrypt]>=1.7.4",
     "python-multipart>=0.0.6",
+    # Import flow (Excel/CSV parsing)
+    "pandas>=2.0.0",
+    "openpyxl>=3.1.0",
+    # PostgreSQL driver (production DATABASE_URL)
+    "psycopg2-binary>=2.9.9",
 ]
 
 [project.optional-dependencies]

@@ -59,7 +59,9 @@ export default function FactoryHub() {
   useEffect(() => {
     async function fetchFactories() {
       try {
-        const response = await fetch("/api/v1/factories");
+        const token = localStorage.getItem("access_token");
+        const headers: HeadersInit = token ? { Authorization: `Bearer ${token}` } : {};
+        const response = await fetch("/api/v1/factories", { headers });
         if (!response.ok) {
           throw new Error(`Failed to fetch factories (${response.status})`);
         }

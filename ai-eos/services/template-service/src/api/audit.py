@@ -2,8 +2,10 @@ from fastapi import APIRouter, HTTPException, status, Depends, Query
 from typing import Optional
 from uuid import UUID
 
-from src.domain.models.audit import audit_repository, versioning_service
 from src.api.auth import get_current_user_dependency
+from src.api.deps import get_db, get_factory
+from src.application.helpers import resolve_factory
+from src.domain.models.audit import audit_repository, versioning_service
 
 router = APIRouter(prefix="/api/v1/factories/{factory_id}/audit", tags=["audit"])
 
@@ -16,11 +18,16 @@ async def get_audit_logs(
     action: Optional[str] = Query(None, description="Filter by action"),
     limit: int = Query(50, ge=1, le=200),
     offset: int = Query(0, ge=0),
-    token_data = Depends(get_current_user_dependency)
+    token_data = Depends(get_current_user_dependency),
+    db = Depends(get_db),
 ):
     """Get audit logs for a factory."""
+    factory = resolve_factory(db, factory_id)
+    if factory is None:
+        raise HTTPException(status_code=404, detail="Factory not found")
+
     logs = audit_repository.get_all(
-        factory_id=UUID(factory_id),
+        factory_id=factory.id,
         entity_type=entity_type,
         entity_id=entity_id,
         action=action,
