@@ -1,0 +1,14 @@
+{
+  "name": "ai-eos",
+  "private": true,
+  "scripts": {
+    "build": "pnpm --filter @ai-eos/web build",
+    "test": "pnpm --filter @ai-eos/web test",
+    "lint": "pnpm --filter @ai-eos/web lint",
+    "format": "pnpm --filter @ai-eos/web format",
+    "clean": "pnpm --filter @ai-eos/web clean"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,46 @@
+:root {
+  /* الألوان الرئيسية - يمكنك تغييرها حسب هويتك */
+  --primary: #2563eb;      /* أزرق */
+  --primary-dark: #1d4ed8;
+  --primary-light: #60a5fa;
+  --secondary: #8b5cf6;    /* بنفسجي */
+  --secondary-dark: #7c3aed;
+  --success: #22c55e;      /* أخضر */
+  --warning: #eab308;      /* أصفر */
+  --danger: #ef4444;       /* أحمر */
+  --info: #3b82f6;         /* أزرق فاتح */
+  
+  /* الألوان المحايدة */
+  --background: #f1f5f9;
+  --surface: #ffffff;
+  --surface-hover: #f8fafc;
+  --text: #0f172a;
+  --text-secondary: #64748b;
+  --text-muted: #94a3b8;
+  --border: #e2e8f0;
+  
+  /* الظلال */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 4px 12px rgba(0, 0, 0, 0.15);
+  --shadow-xl: 0 8px 24px rgba(0, 0, 0, 0.2);
+  
+  /* الزوايا */
+  --radius: 12px;
+  --radius-sm: 6px;
+  --radius-lg: 16px;
+  
+  /* الخطوط */
+  --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* الوضع الداكن */
+[data-theme="dark"] {
+  --background: #0f172a;
+  --surface: #1e293b;
+  --surface-hover: #334155;
+  --text: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --border: #334155;
+}

@@ -1,0 +1,35 @@
+services:
+  - type: web
+    name: ai-eos-backend
+    runtime: python
+    root_dir: services/template-service
+    build_command: pip install -e ".[dev]"
+    start_command: uvicorn src.api.main:app --host 0.0.0.0 --port 10000
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: false
+      - key: DATABASE_URL
+        fromDatabase:
+          name: ai-eos-db
+          property: connectionString
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: AI_MOCK_MODE
+        value: true
+
+  - type: web
+    name: ai-eos-frontend
+    runtime: static
+    root_dir: apps/web
+    build_command: pnpm install && pnpm run build
+    static_publish_path: dist
+    envVars:
+      - key: VITE_API_URL
+        value: https://ai-eos-backend.onrender.com
+
+databases:
+  - name: ai-eos-db
+    databaseName: ai_eos
+    user: ai_eos
