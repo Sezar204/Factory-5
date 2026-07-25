@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import {
   LineChart,
@@ -11,8 +11,6 @@ import {
   Tooltip,
   Legend,
   ResponsiveContainer,
-  PieChart,
-  Pie,
   Cell
 } from 'recharts';
 
@@ -200,7 +198,7 @@ export default function FactoryDashboard() {
               <Tooltip />
               <Legend />
               <Bar dataKey="value" fill="#3b82f6">
-                {productionData.map((entry, index) => (
+                {productionData.map((_entry, index) => (
                   <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
                 ))}
               </Bar>

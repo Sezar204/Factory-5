@@ -7,7 +7,7 @@ interface TopNavProps {
   factoryId?: string;
 }
 
-export function TopNav({ factoryName, factoryId }: TopNavProps) {
+export function TopNav({ factoryName }: TopNavProps) {
   const navigate = useNavigate();
   const [isDark, setIsDark] = React.useState(
     localStorage.getItem('theme') === 'dark'

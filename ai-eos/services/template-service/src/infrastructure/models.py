@@ -120,3 +120,93 @@ class TaskRow(Base):
     status: Mapped[str] = mapped_column(String(32), index=True, nullable=False)
     payload: Mapped[dict] = mapped_column(JSON, nullable=False)
     created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow, nullable=False)
+
+
+# ============================================================
+# MASTER DATA CONTEXT (Phase 2a)
+# ============================================================
+
+
+class ProductRow(Base):
+    __tablename__ = "products"
+
+    seq: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    id: Mapped[UUID] = mapped_column(Uuid, unique=True, index=True, nullable=False)
+    factory_id: Mapped[UUID] = mapped_column(Uuid, index=True, nullable=False)
+    sku: Mapped[str] = mapped_column(String(64), index=True, nullable=False)
+    name: Mapped[str] = mapped_column(String(255), nullable=False)
+    category: Mapped[str] = mapped_column(String(32), index=True, nullable=False)
+    is_active: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
+    stock_quantity: Mapped[float] = mapped_column(default=0.0, nullable=False)
+    reorder_level: Mapped[float] = mapped_column(default=0.0, nullable=False)
+    payload: Mapped[dict] = mapped_column(JSON, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow, nullable=False)
+
+
+class CustomerRow(Base):
+    __tablename__ = "customers"
+
+    seq: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    id: Mapped[UUID] = mapped_column(Uuid, unique=True, index=True, nullable=False)
+    factory_id: Mapped[UUID] = mapped_column(Uuid, index=True, nullable=False)
+    code: Mapped[str] = mapped_column(String(64), index=True, nullable=False)
+    name: Mapped[str] = mapped_column(String(255), nullable=False)
+    is_active: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
+    payload: Mapped[dict] = mapped_column(JSON, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow, nullable=False)
+
+
+class SupplierRow(Base):
+    __tablename__ = "suppliers"
+
+    seq: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    id: Mapped[UUID] = mapped_column(Uuid, unique=True, index=True, nullable=False)
+    factory_id: Mapped[UUID] = mapped_column(Uuid, index=True, nullable=False)
+    code: Mapped[str] = mapped_column(String(64), index=True, nullable=False)
+    name: Mapped[str] = mapped_column(String(255), nullable=False)
+    is_active: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
+    payload: Mapped[dict] = mapped_column(JSON, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow, nullable=False)
+
+
+class BOMRow(Base):
+    __tablename__ = "boms"
+
+    seq: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    id: Mapped[UUID] = mapped_column(Uuid, unique=True, index=True, nullable=False)
+    bom_id: Mapped[UUID] = mapped_column(Uuid, index=True, nullable=False)
+    factory_id: Mapped[UUID] = mapped_column(Uuid, index=True, nullable=False)
+    product_id: Mapped[UUID] = mapped_column(Uuid, index=True, nullable=False)
+    version: Mapped[int] = mapped_column(Integer, default=1, nullable=False)
+    is_active: Mapped[bool] = mapped_column(Boolean, default=True, index=True, nullable=False)
+    payload: Mapped[dict] = mapped_column(JSON, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow, nullable=False)
+
+
+class MachineRow(Base):
+    __tablename__ = "machines"
+
+    seq: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    id: Mapped[UUID] = mapped_column(Uuid, unique=True, index=True, nullable=False)
+    factory_id: Mapped[UUID] = mapped_column(Uuid, index=True, nullable=False)
+    code: Mapped[str] = mapped_column(String(64), index=True, nullable=False)
+    name: Mapped[str] = mapped_column(String(255), nullable=False)
+    line_id: Mapped[Optional[UUID]] = mapped_column(Uuid, index=True, nullable=True)
+    status: Mapped[str] = mapped_column(String(32), index=True, nullable=False)
+    is_active: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
+    payload: Mapped[dict] = mapped_column(JSON, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow, nullable=False)
+
+
+class ProductionLineRow(Base):
+    __tablename__ = "production_lines"
+
+    seq: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    id: Mapped[UUID] = mapped_column(Uuid, unique=True, index=True, nullable=False)
+    factory_id: Mapped[UUID] = mapped_column(Uuid, index=True, nullable=False)
+    code: Mapped[str] = mapped_column(String(64), index=True, nullable=False)
+    name: Mapped[str] = mapped_column(String(255), nullable=False)
+    status: Mapped[str] = mapped_column(String(32), index=True, nullable=False)
+    is_active: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
+    payload: Mapped[dict] = mapped_column(JSON, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow, nullable=False)

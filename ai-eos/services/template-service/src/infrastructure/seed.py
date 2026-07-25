@@ -273,6 +273,7 @@ def seed_database(session: Session) -> None:
     _seed_rules(session, primary)
     _seed_alerts(session, primary)
     _seed_decision_data(session, primary)
+    seed_master_data(session, primary)
 
 
 def bootstrap_database() -> None:
@@ -283,3 +284,160 @@ def bootstrap_database() -> None:
         seed_database(session)
     finally:
         session.close()
+
+
+# ============================================================
+# MASTER DATA SEED (Phase 2a) — replaces the legacy demo dicts
+# ============================================================
+
+def seed_master_data(session: Session, factory: Factory) -> None:
+    """Seed master data for the given factory (idempotent per factory)."""
+    from src.domain.models.master_data import (
+        BOM,
+        BOMItem,
+        Customer,
+        Machine,
+        MachineStatus,
+        Product,
+        ProductCategory,
+        ProductionLine,
+        Supplier,
+    )
+    from src.infrastructure.master_data_repositories import (
+        BOMRepository,
+        CustomerRepository,
+        MachineRepository,
+        ProductRepository,
+        ProductionLineRepository,
+        SupplierRepository,
+    )
+
+    product_repo = ProductRepository(session)
+    if product_repo.list_by_factory(factory.id):
+        return
+
+    # --- Products (previously the _inventory_items / _sales_top_products dicts)
+    products = [
+        Product(factory_id=factory.id, sku="FG-VAN-001", name="Vanilla Ice Cream",
+                category=ProductCategory.FINISHED_GOOD, unit="pcs", unit_cost=8.0,
+                unit_price=20.0, stock_quantity=1250, reorder_level=500,
+                safety_stock=300, sales_to_date=1200, revenue_to_date=6000),
+        Product(factory_id=factory.id, sku="FG-CHO-001", name="Chocolate Ice Cream",
+                category=ProductCategory.FINISHED_GOOD, unit="pcs", unit_cost=8.0,
+                unit_price=20.0, stock_quantity=850, reorder_level=300,
+                safety_stock=200, sales_to_date=980, revenue_to_date=4900),
+        Product(factory_id=factory.id, sku="FG-STR-001", name="Strawberry Ice Cream",
+                category=ProductCategory.FINISHED_GOOD, unit="pcs", unit_cost=8.0,
+                unit_price=20.0, stock_quantity=320, reorder_level=400,
+                safety_stock=250, sales_to_date=750, revenue_to_date=3750),
+        Product(factory_id=factory.id, sku="FG-TIS-001", name="Tissue Box",
+                category=ProductCategory.FINISHED_GOOD, unit="box", unit_cost=9.0,
+                unit_price=20.0, stock_quantity=620, reorder_level=200,
+                safety_stock=150, sales_to_date=620, revenue_to_date=3100),
+        Product(factory_id=factory.id, sku="FG-TOW-001", name="Paper Towel",
+                category=ProductCategory.FINISHED_GOOD, unit="pcs", unit_cost=9.0,
+                unit_price=20.0, stock_quantity=180, reorder_level=250,
+                safety_stock=150, sales_to_date=450, revenue_to_date=2250),
+        Product(factory_id=factory.id, sku="RM-MLK-001", name="Milk (Raw)",
+                category=ProductCategory.RAW_MATERIAL, unit="l", unit_cost=5.0,
+                unit_price=5.0, stock_quantity=5000, reorder_level=2000,
+                safety_stock=1200),
+        Product(factory_id=factory.id, sku="RM-SUG-001", name="Sugar (Raw)",
+                category=ProductCategory.RAW_MATERIAL, unit="kg", unit_cost=3.0,
+                unit_price=3.0, stock_quantity=3000, reorder_level=1500,
+                safety_stock=900),
+    ]
+    for p in products:
+        product_repo.add(p)
+
+    # --- Suppliers (previously _purchasing_suppliers)
+    supplier_repo = SupplierRepository(session)
+    suppliers = [
+        Supplier(factory_id=factory.id, code="SUP-DAI", name="Dairy Inc",
+                 lead_time_days=3, payment_terms="Net 30", orders_count=45,
+                 on_time_deliveries=42, late_deliveries=3),
+        Supplier(factory_id=factory.id, code="SUP-SUG", name="Sugar Co",
+                 lead_time_days=5, payment_terms="Net 45", orders_count=30,
+                 on_time_deliveries=28, late_deliveries=2),
+        Supplier(factory_id=factory.id, code="SUP-PKG", name="Packaging Ltd",
+                 lead_time_days=7, payment_terms="Net 30", orders_count=25,
+                 on_time_deliveries=20, late_deliveries=5),
+        Supplier(factory_id=factory.id, code="SUP-FRU", name="Fruit Supply",
+                 lead_time_days=2, payment_terms="Net 15", orders_count=20,
+                 on_time_deliveries=18, late_deliveries=2),
+    ]
+    for s in suppliers:
+        supplier_repo.add(s)
+
+    # --- Customers (new demo set)
+    customer_repo = CustomerRepository(session)
+    customers = [
+        Customer(factory_id=factory.id, code="CUS-SMART", name="SuperMart Retail",
+                 email="orders@supermart.example", phone="+964 750 000 0001",
+                 city="Erbil", country="IQ"),
+        Customer(factory_id=factory.id, code="CUS-DELI", name="Cafe Delice",
+                 email="supply@cafedelice.example", phone="+964 750 000 0002",
+                 city="Erbil", country="IQ"),
+        Customer(factory_id=factory.id, code="CUS-HOTEL", name="Hotel Grand",
+                 email="procurement@hotelgrand.example", phone="+964 750 000 0003",
+                 city="Baghdad", country="IQ"),
+    ]
+    for c in customers:
+        customer_repo.add(c)
+
+    # --- Production lines (previously _production_lines)
+    line_repo = ProductionLineRepository(session)
+    lines = [
+        ProductionLine(factory_id=factory.id, code="LN-1", name="Line 1",
+                       target_units=1200, actual_units=1150),
+        ProductionLine(factory_id=factory.id, code="LN-2", name="Line 2",
+                       target_units=900, actual_units=820),
+        ProductionLine(factory_id=factory.id, code="LN-3", name="Line 3",
+                       target_units=700, actual_units=580),
+        ProductionLine(factory_id=factory.id, code="LN-4", name="Line 4",
+                       target_units=500, actual_units=390),
+        ProductionLine(factory_id=factory.id, code="LN-5", name="Line 5",
+                       target_units=300, actual_units=280),
+    ]
+    for line in lines:
+        line_repo.add(line)
+
+    # --- Machines (previously _maintenance_data)
+    machine_repo = MachineRepository(session)
+    machines = [
+        Machine(factory_id=factory.id, code="MC-FLA", name="Filler A",
+                line_id=lines[0].id, status=MachineStatus.MAINTENANCE,
+                downtime_hours=4.5, maintenance_hours=2.0),
+        Machine(factory_id=factory.id, code="MC-FLB", name="Filler B",
+                line_id=lines[0].id, status=MachineStatus.RUNNING,
+                downtime_hours=2.0, maintenance_hours=1.5),
+        Machine(factory_id=factory.id, code="MC-PKG", name="Packager",
+                line_id=lines[1].id, status=MachineStatus.RUNNING,
+                downtime_hours=3.0, maintenance_hours=2.5),
+        Machine(factory_id=factory.id, code="MC-LBL", name="Labeler",
+                line_id=lines[2].id, status=MachineStatus.RUNNING,
+                downtime_hours=1.5, maintenance_hours=1.0),
+    ]
+    for m in machines:
+        machine_repo.add(m)
+
+    # --- BOMs (new): ice cream recipes referencing raw materials
+    bom_repo = BOMRepository(session)
+    milk = next(p for p in products if p.sku == "RM-MLK-001")
+    sugar = next(p for p in products if p.sku == "RM-SUG-001")
+    for fg_sku, milk_qty, sugar_qty in [("FG-VAN-001", 1.2, 0.30), ("FG-CHO-001", 1.1, 0.35)]:
+        fg = next(p for p in products if p.sku == fg_sku)
+        bom_repo.add(BOM(
+            factory_id=factory.id,
+            product_id=fg.id,
+            version=1,
+            items=[
+                BOMItem(material_product_id=milk.id, material_name=milk.name,
+                        quantity=milk_qty, unit="l"),
+                BOMItem(material_product_id=sugar.id, material_name=sugar.name,
+                        quantity=sugar_qty, unit="kg"),
+            ],
+            notes="Seed recipe v1",
+        ))
+
+    logger.info("✅ Seeded master data (products/customers/suppliers/machines/lines/boms)")

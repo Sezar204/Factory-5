@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import {
   LineChart,
@@ -11,9 +11,6 @@ import {
   ResponsiveContainer,
   BarChart,
   Bar,
-  PieChart,
-  Pie,
-  Cell,
 } from 'recharts';
 
 interface TimeSeriesData {
@@ -67,8 +64,6 @@ interface OperationalModel {
   data_quality_score: number;
 }
 
-const COLORS = ['#22c55e', '#eab308', '#3b82f6', '#ef4444', '#8b5cf6'];
-
 export default function OperationalModelPage() {
   const { factoryId } = useParams<{ factoryId: string }>();
   const navigate = useNavigate();
@@ -97,8 +92,6 @@ export default function OperationalModelPage() {
     if (!model || model.demand_profile.length === 0) return [];
     
     const profile = model.demand_profile[0];
-    const allData = [...profile.actual_demand, ...profile.forecast_demand];
-    
     // تجميع حسب التاريخ
     const grouped: Record<string, { actual: number; forecast: number }> = {};
     profile.actual_demand.forEach(d => {

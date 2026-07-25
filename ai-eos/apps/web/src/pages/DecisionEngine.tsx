@@ -1,13 +1,5 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-
-interface Evidence {
-  id: string;
-  type: string;
-  reference_id: string;
-  description: string;
-  confidence: number;
-}
 
 interface Explanation {
   why: string;

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 
 interface Alert {
@@ -296,7 +296,7 @@ export default function AlertsPage() {
                     cursor: 'pointer',
                     fontSize: '0.8rem'
                   }}
-                  onClick={() => alert(`📋 Viewing alert ${alert.id}...`)}
+                  onClick={() => window.alert(`📋 Viewing alert ${alert.id}...`)}
                 >
                   View
                 </button>

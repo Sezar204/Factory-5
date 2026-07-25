@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 
 interface MemoryItem {
@@ -23,8 +23,7 @@ interface RecommendationResponse {
 export default function AIAdvisor() {
   const { factoryId } = useParams<{ factoryId: string }>();
   const navigate = useNavigate();
-  const [loading, setLoading] = useState(false);
-  const [generating, setGenerating] = useState(false);
+    const [generating, setGenerating] = useState(false);
   const [recommendation, setRecommendation] = useState<RecommendationResponse | null>(null);
   const [memories, setMemories] = useState<MemoryItem[]>([]);
   const [newMemoryKey, setNewMemoryKey] = useState('');

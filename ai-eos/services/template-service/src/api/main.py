@@ -41,6 +41,7 @@ from src.api.auth import router as auth_router
 from src.api.decisions import router as decisions_router
 from src.api.factories import router as factories_router
 from src.api.imports import router as imports_router
+from src.api.master_data import router as master_data_router
 from src.api.operational_model import router as operational_model_router
 from src.api.operations import router as operations_router
 from src.api.reports import router as reports_router
@@ -113,6 +114,7 @@ app.include_router(operational_model_router)
 app.include_router(imports_router)
 app.include_router(rules_router)
 app.include_router(decisions_router)
+app.include_router(master_data_router)
 app.include_router(operations_router)
 app.include_router(reports_router)
 app.include_router(ai_router)

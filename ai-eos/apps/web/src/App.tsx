@@ -1,4 +1,3 @@
-import React from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { AuthProvider } from './context/AuthContext';
@@ -21,6 +20,7 @@ import ReportsPage from './pages/Reports';
 import AdvancedReportsPage from './pages/AdvancedReports';
 import AlertsPage from './pages/AlertsPage';
 import AuditPage from './pages/AuditPage';
+import MasterDataPage from './pages/MasterData';
 
 const queryClient = new QueryClient();
 
@@ -44,6 +44,7 @@ function AppContent() {
       <Route path="/factory/:factoryId/reports" element={<ProtectedRoute><ReportsPage /></ProtectedRoute>} />
       <Route path="/factory/:factoryId/advanced-reports" element={<ProtectedRoute><AdvancedReportsPage /></ProtectedRoute>} />
       <Route path="/factory/:factoryId/alerts" element={<ProtectedRoute><AlertsPage /></ProtectedRoute>} />
+      <Route path="/factory/:factoryId/master-data" element={<ProtectedRoute><MasterDataPage /></ProtectedRoute>} />
       <Route path="/factory/:factoryId/audit" element={<ProtectedRoute><AuditPage /></ProtectedRoute>} />
     </Routes>
   );

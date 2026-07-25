@@ -31,8 +31,11 @@ RowT = TypeVar("RowT")
 
 
 def _dump(model: BaseModel) -> dict:
-    """Serialize a domain model to a JSON-safe dict."""
-    return model.model_dump(mode="json")
+    """Serialize a domain model to a JSON-safe dict (computed fields excluded)."""
+    data = model.model_dump(mode="json")
+    for key in set(data) - set(type(model).model_fields):
+        data.pop(key, None)
+    return data
 
 
 class BaseRepository:

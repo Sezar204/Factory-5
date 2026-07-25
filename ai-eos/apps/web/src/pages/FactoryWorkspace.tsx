@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 
 interface FactoryStatus {
@@ -350,6 +350,31 @@ export default function FactoryWorkspace() {
           >
             <div style={{ fontSize: '2rem', marginBottom: '0.5rem' }}>📦</div>
             <div style={{ fontWeight: 'bold' }}>Inventory</div>
+          </div>
+
+          {/* Master Data */}
+          <div
+            style={{
+              padding: '1.5rem',
+              background: 'white',
+              border: '1px solid #e2e8f0',
+              borderRadius: '8px',
+              cursor: 'pointer',
+              transition: 'box-shadow 0.2s, transform 0.2s',
+              textAlign: 'center'
+            }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.boxShadow = '0 4px 12px rgba(0,0,0,0.1)';
+              e.currentTarget.style.transform = 'translateY(-2px)';
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.boxShadow = 'none';
+              e.currentTarget.style.transform = 'translateY(0)';
+            }}
+            onClick={() => navigate(`/factory/${factoryId}/master-data`)}
+          >
+            <div style={{ fontSize: '2rem', marginBottom: '0.5rem' }}>🗃</div>
+            <div style={{ fontWeight: 'bold' }}>Master Data</div>
           </div>
 
           {/* Production */}

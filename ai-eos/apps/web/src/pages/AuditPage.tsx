@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 
 interface AuditLog {
@@ -32,7 +32,7 @@ export default function AuditPage() {
   const { factoryId } = useParams<{ factoryId: string }>();
   const navigate = useNavigate();
   const [logs, setLogs] = useState<AuditLog[]>([]);
-  const [versions, setVersions] = useState<EntityVersion[]>([]);
+  const [versions] = useState<EntityVersion[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState<'logs' | 'versions'>('logs');
