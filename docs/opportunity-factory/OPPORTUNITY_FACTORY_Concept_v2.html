@@ -1,0 +1,1946 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OPPORTUNITY FACTORY — إعادة صياغة المفهوم</title>
+<style>
+:root{
+  --ink:#12181f; --ink2:#3b4654; --muted:#6b7787; --line:#e2e7ee;
+  --bg:#ffffff; --panel:#f7f9fc; --accent:#0b5cad; --accent2:#0a7d6b;
+  --warn:#b45309; --warnbg:#fff8ec; --notebg:#eef4fb;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Segoe UI","Noto Naskh Arabic","Tahoma",system-ui,-apple-system,sans-serif;
+  font-size:16.5px; line-height:1.95; direction:rtl; text-align:right;
+}
+.page{max-width:1000px;margin:0 auto;padding:0 28px 100px}
+
+/* Cover */
+.cover{
+  background:linear-gradient(135deg,#0c2340 0%,#123a63 45%,#0a5c6b 100%);
+  color:#fff; margin:0 -28px 56px; padding:64px 52px 56px;
+  border-bottom:5px solid #0a9d8a;
+}
+.cover .kicker{font-size:13px;letter-spacing:.22em;text-transform:uppercase;opacity:.72;margin:0 0 18px;font-weight:600}
+.cover h1{font-size:44px;line-height:1.15;margin:0 0 12px;font-weight:800;letter-spacing:-.5px}
+.cover h2{font-size:21px;font-weight:400;margin:0 0 30px;opacity:.93;line-height:1.6}
+.cover .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.cover .meta span{
+  background:rgba(255,255,255,.11); border:1px solid rgba(255,255,255,.2);
+  padding:7px 14px;border-radius:8px;font-size:13px;line-height:1.5;
+}
+.cover .tagline{
+  margin-top:30px;padding:18px 22px;border-right:4px solid #35d3bd;
+  background:rgba(0,0,0,.18);border-radius:0 8px 8px 0;font-size:16px;line-height:1.85;
+}
+
+/* Headings */
+h1{font-size:33px;margin:78px 0 22px;padding-bottom:16px;border-bottom:3px solid var(--ink);font-weight:800;letter-spacing:-.4px}
+h1:first-of-type{margin-top:20px}
+h2{font-size:25px;margin:56px 0 18px;font-weight:750;color:var(--accent);letter-spacing:-.2px}
+h2::before{content:"";display:inline-block;width:5px;height:22px;background:var(--accent2);margin-left:12px;vertical-align:-3px;border-radius:2px}
+h3{font-size:19.5px;margin:36px 0 14px;font-weight:700;color:var(--ink)}
+h4{font-size:16.5px;margin:24px 0 10px;font-weight:700;color:var(--ink2)}
+p{margin:0 0 14px}
+strong{font-weight:700;color:#0a1a2b}
+
+/* Lists */
+ul,ol{margin:0 0 16px;padding-right:24px}
+li{margin-bottom:8px}
+li::marker{color:var(--accent2);font-weight:700}
+
+/* Tables */
+.tbl{overflow-x:auto;margin:22px 0 30px;border:1px solid var(--line);border-radius:10px;box-shadow:0 1px 3px rgba(16,32,56,.05)}
+table{border-collapse:collapse;width:100%;font-size:14.6px;background:#fff}
+thead th{
+  background:#0c2340;color:#fff;padding:13px 14px;text-align:right;
+  font-weight:650;font-size:13.6px;line-height:1.6;border-left:1px solid rgba(255,255,255,.14);
+  position:sticky;top:0;
+}
+thead th:last-child{border-left:none}
+tbody td{padding:12px 14px;border-bottom:1px solid var(--line);border-left:1px solid #eef2f7;vertical-align:top;line-height:1.75}
+tbody td:last-child{border-left:none}
+tbody tr:nth-child(even){background:#fafbfd}
+tbody tr:hover{background:#f2f7fd}
+tbody tr:last-child td{border-bottom:none}
+
+/* Code / flow diagrams */
+code{background:#eef2f7;padding:2px 5px;border-radius:4px;font-family:"Cascadia Mono","Consolas",monospace;font-size:.875em;direction:ltr;display:inline-block}
+pre{
+  background:#0c1a2b;color:#d7e3f0;padding:22px 24px;border-radius:10px;overflow-x:auto;
+  direction:ltr;text-align:left;font-family:"Cascadia Mono","Consolas",monospace;
+  font-size:13.6px;line-height:1.85;margin:22px 0 28px;border-right:4px solid #0a9d8a;
+}
+pre code{background:none;color:inherit;padding:0;font-size:inherit;display:block;white-space:pre}
+
+/* Blockquote = principle callout */
+blockquote{
+  margin:26px 0;padding:22px 26px;background:var(--notebg);
+  border-right:5px solid var(--accent);border-radius:0 10px 10px 0;
+  color:#12334f;font-size:16.5px;line-height:1.9;
+}
+blockquote p{margin:0 0 10px}
+blockquote p:last-child{margin:0}
+blockquote strong{color:#08243d}
+
+/* HR as section divider */
+hr{border:none;height:1px;background:linear-gradient(to left,transparent,var(--line),transparent);margin:56px 0}
+
+/* Checkboxes line */
+li:has(> input[type=checkbox]){list-style:none;margin-right:-20px}
+
+/* Emphasis note (last italic paragraph) */
+em{color:var(--ink2)}
+
+/* Responsive */
+@media (max-width:760px){
+  body{font-size:15.5px}
+  .page{padding:0 16px 60px}
+  .cover{margin:0 -16px 40px;padding:44px 24px 40px}
+  .cover h1{font-size:30px}
+  .cover h2{font-size:17px}
+  h1{font-size:26px;margin-top:52px}
+  h2{font-size:21px;margin-top:40px}
+  table{font-size:13.4px}
+}
+
+/* Print */
+@media print{
+  body{font-size:10.5pt;line-height:1.65}
+  .page{max-width:none;padding:0}
+  .cover{margin:0 0 24pt;padding:32pt 24pt}
+  h1{page-break-after:avoid;break-after:avoid;margin-top:24pt}
+  h2,h3,h4{page-break-after:avoid;break-after:avoid}
+  .tbl,pre,blockquote,table{page-break-inside:avoid;break-inside:avoid}
+  thead th{position:static}
+  tbody tr:nth-child(even){background:#f6f8fb !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  thead th{background:#0c2340 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact;color:#fff !important}
+  .cover{background:#0c2340 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  a{color:inherit;text-decoration:none}
+}
+
+.toc{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:28px 32px;margin:0 0 48px}
+.toc h2{font-size:20px;margin:0 0 16px;color:var(--ink)}
+.toc h2::before{display:none}
+.toc ol{list-style:none;padding:0;margin:0;columns:2;column-gap:36px}
+.toc li{margin:0 0 7px;font-size:14.5px;line-height:1.6}
+.toc li.lvl1{font-weight:700;color:var(--ink);margin-top:14px;break-after:avoid}
+.toc li.lvl1:first-child{margin-top:0}
+.toc li.lvl2{margin-right:14px;font-size:13.8px;color:var(--muted)}
+.toc a{color:inherit;text-decoration:none;border-bottom:1px solid transparent;transition:.15s}
+.toc a:hover{color:var(--accent);border-bottom-color:var(--accent)}
+@media (max-width:760px){.toc ol{columns:1}.toc{padding:22px}}
+</style>
+</head>
+<body>
+<div class="page">
+
+<div class="cover">
+  <p class="kicker">تحليل + إعادة صياغة مفهوم</p>
+  <h1>OPPORTUNITY FACTORY</h1>
+  <h2>الفكرة · آلية العمل · الصلاحيات</h2>
+  <div class="tagline">
+    منصة تُنتج <strong>قرارات اقتصادية قابلة للتوقيع</strong> — لا تقارير.<br>
+    تحوّل البيانات والأدلة إلى قرار واحد محدد، مربوط بدليل قابل للتتبع، وحساب قابل لإعادة الإنتاج، وحدود مسؤولية معلنة.
+  </div>
+  <div class="meta">
+    <span>مبني على الوثيقة المرجعية · 200 صفحة · 7 أجزاء</span>
+    <span>OF-MB-SRS-001 … OF-LCRG-007</span>
+    <span>الإصدار 2.0</span>
+    <span>8 نوفمبر 2026</span>
+  </div>
+</div>
+
+<nav class="toc"><h2 style="margin-top:0">المحتويات</h2><ol><li class="lvl1"><a href="#الجزء-الأول-قراءة-الوثيقة-الأصلية">الجزء الأول — قراءة الوثيقة الأصلية</a></li><li class="lvl2"><a href="#1-1-ما-هي-الوثيقة-فعلاً؟">1.1 ما هي الوثيقة فعلاً؟</a></li><li class="lvl2"><a href="#1-2-ما-تفعله-الوثيقة-بشكل-ممتاز-يجب-الحفاظ-عليه">1.2 ما تفعله الوثيقة بشكل ممتاز (يجب الحفاظ عليه)</a></li><li class="lvl2"><a href="#1-3-المشكلات-البنيوية-في-الوثيقة-ما-يجب-إصلاحه">1.3 المشكلات البنيوية في الوثيقة (ما يجب إصلاحه)</a></li><li class="lvl2"><a href="#1-4-الفجوات-العشر-الحرجة-مرتبة-حسب-الأثر-على-التنفيذ">1.4 الفجوات العشر الحرجة — مرتبة حسب الأثر على التنفيذ</a></li><li class="lvl1"><a href="#الجزء-الثاني-المفهوم-مُعاد-صياغته">الجزء الثاني — المفهوم مُعاد صياغته</a></li><li class="lvl2"><a href="#2-1-الجملة-الواحدة-إذا-لم-تُقرأ-إلا-جملة-واحدة">2.1 الجملة الواحدة (إذا لم تُقرأ إلا جملة واحدة)</a></li><li class="lvl2"><a href="#2-2-المشكلة-الحقيقية-صياغة-دقيقة">2.2 المشكلة الحقيقية — صياغة دقيقة</a></li><li class="lvl2"><a href="#2-3-ما-الذي-نبيعه-فعلاً-حزمة-القرار-بدل-التقرير">2.3 ما الذي نبيعه فعلاً — «حزمة القرار» بدل «التقرير»</a></li><li class="lvl2"><a href="#2-4-التموضع-ما-نحن،-وما-لسنا">2.4 التموضع — ما نحن، وما لسنا</a></li><li class="lvl2"><a href="#2-5-نقطة-الاختراق-العميل-الأول-يجب-حسمه-قبل-أي-كود">2.5 نقطة الاختراق — العميل الأول (يجب حسمه قبل أي كود)</a></li><li class="lvl1"><a href="#الجزء-الثالث-آلية-العمل">الجزء الثالث — آلية العمل</a></li><li class="lvl2"><a href="#3-1-المبدأ-المعماري-المُبسَّط">3.1 المبدأ المعماري المُبسَّط</a></li><li class="lvl2"><a href="#3-2-الرحلة-طبقتان-ما-يراه-العميل،-وما-يجري-داخلياً">3.2 الرحلة — طبقتان: ما يراه العميل، وما يجري داخلياً</a></li><li class="lvl2"><a href="#3-3-قلب-النظام-كيف-يُمنع-أن-يصبح-الذكاء-الاصطناعي-مصدر-خطأ؟">3.3 قلب النظام: كيف يُمنع أن يصبح الذكاء الاصطناعي مصدر خطأ؟</a></li><li class="lvl2"><a href="#3-4-مثال-تنفيذي-كامل-طلب-تشخيص-شركة-walkthrough">3.4 مثال تنفيذي كامل — طلب تشخيص شركة (walkthrough)</a></li><li class="lvl2"><a href="#3-5-النموذج-التجاري-مبسّط-وقابل-للاختبار">3.5 النموذج التجاري — مبسّط وقابل للاختبار</a></li><li class="lvl2"><a href="#3-6-التسلسل-الاستراتيجي-ثلاث-موجات-بدل-إطلاق-واحد">3.6 التسلسل الاستراتيجي — ثلاث موجات بدل إطلاق واحد</a></li><li class="lvl1"><a href="#الجزء-الرابع-الصلاحيات">الجزء الرابع — الصلاحيات</a></li><li class="lvl2"><a href="#4-1-المبادئ-الخمسة-الحاكمة">4.1 المبادئ الخمسة الحاكمة</a></li><li class="lvl2"><a href="#4-2-معادلة-القرار-كيف-يُحسم-هل-يُسمح؟">4.2 معادلة القرار — كيف يُحسم "هل يُسمح؟"</a></li><li class="lvl2"><a href="#4-3-حدود-البيانات-ستة-نطاقات-معزولة">4.3 حدود البيانات — ستة نطاقات معزولة</a></li><li class="lvl2"><a href="#4-4-مصفوفة-الأدوار-القدرات">4.4 مصفوفة الأدوار × القدرات</a></li><li class="lvl2"><a href="#4-5-صلاحيات-الوكلاء-Agents-نظام-منفصل-تماماً-عن-البشر">4.5 صلاحيات الوكلاء (Agents) — نظام منفصل تماماً عن البشر</a></li><li class="lvl2"><a href="#4-6-بوابات-الموافقة-العشر-من-يعتمد-كل-بوابة">4.6 بوابات الموافقة العشر — من يعتمد كل بوابة</a></li><li class="lvl2"><a href="#4-7-تفويض-الصلاحية-المالية-سقوف-صريحة">4.7 تفويض الصلاحية المالية — سقوف صريحة</a></li><li class="lvl2"><a href="#4-8-الفصل-بين-الواجبات-Separation-of-Duties-6-قواعد-صارمة">4.8 الفصل بين الواجبات (Separation of Duties) — 6 قواعد صارمة</a></li><li class="lvl2"><a href="#4-9-سجل-القرار-الحقول-الدنيا">4.9 سجل القرار — الحقول الدنيا</a></li><li class="lvl2"><a href="#4-10-حوكمة-الذكاء-الاصطناعي-ما-يجوز-وما-لا-يجوز">4.10 حوكمة الذكاء الاصطناعي — ما يجوز وما لا يجوز</a></li><li class="lvl1"><a href="#الجزء-الخامس-ما-يجب-إصلاحه-قبل-التنفيذ">الجزء الخامس — ما يجب إصلاحه قبل التنفيذ</a></li><li class="lvl2"><a href="#5-1-عشرة-قرارات-تحتاج-حسمك-لا-تحتاج-مزيد-تحليل">5.1 عشرة قرارات تحتاج حسمك (لا تحتاج مزيد تحليل)</a></li><li class="lvl2"><a href="#5-2-المخاطر-الخمس-التي-قد-تقتل-المشروع">5.2 المخاطر الخمس التي قد تقتل المشروع</a></li><li class="lvl2"><a href="#5-3-معايير-الإنجاز-Definition-of-Done-المقترحة">5.3 معايير الإنجاز (Definition of Done) المقترحة</a></li><li class="lvl1"><a href="#الملحق-أ-المسرد-الموحّد">الملحق أ — المسرد الموحّد</a></li><li class="lvl1"><a href="#الملحق-ب-قائمة-القرارات-التي-تحتاج-توثيقاً-بدل-42-قراراً">الملحق ب — قائمة القرارات التي تحتاج توثيقاً (بدل "42 قراراً")</a></li><li class="lvl1"><a href="#الملحق-ج-نطاق-MVP-الموصى-به">الملحق ج — نطاق MVP الموصى به</a></li><li class="lvl1"><a href="#الملحق-د-بنود-التكلفة-التي-يجب-تقديرها-الميزانية-الغائبة">الملحق د — بنود التكلفة التي يجب تقديرها (الميزانية الغائبة)</a></li><li class="lvl1"><a href="#الملحق-هـ-أسئلة-يجب-أن-تجيب-عليها-أنت،-لا-الوثيقة">الملحق هـ — أسئلة يجب أن تجيب عليها أنت، لا الوثيقة</a></li><li class="lvl2"><a href="#الخلاصة-في-خمس-نقاط">الخلاصة في خمس نقاط</a></li></ol></nav>
+<p><strong>إصدار:</strong> 2.0 — نسخة تحليلية معاد صياغتها
+<strong>مبنيّة على:</strong> <code>OPPORTUNITY_FACTORY_Master_Blueprint.pdf</code> (200 صفحة، 7 أجزاء، OF-MB-SRS-001 … OF-LCRG-007، بتاريخ 8 نوفمبر 2026)
+<strong>طبيعة هذا المستند:</strong> تحليل نقدي للوثيقة الأصلية + إعادة صياغة المفهوم في صورة قابلة للتنفيذ والشرح والبيع
+<strong>الحالة:</strong> مقياس تصميم — لا يتحوّل أي بند هنا إلى قرار تنفيذي قبل اعتماده</p>
+<hr />
+<h1 id="الجزء-الأول-قراءة-الوثيقة-الأصلية">الجزء الأول — قراءة الوثيقة الأصلية</h1>
+<h2 id="1-1-ما-هي-الوثيقة-فعلاً؟">1.1 ما هي الوثيقة فعلاً؟</h2>
+<p>الوثيقة ليست "فكرة مشروع"، بل <strong>مواصفات نظام كاملة (SRS)</strong> لمنصة عالمية للاستخبارات الاقتصادية واكتشاف الفرص وصناعتها. وهي مكتوبة بجودة عالية وبانضباط مفاهيمي نادر: كل ادعاء مالي مربوط بمحرك حتمي، كل ادعاء معرفي مربوط بدليل، كل فعل حساس مربوط بموافقة.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>البُعد</th>
+<th>الوصف</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>الحجم</td>
+<td>200 صفحة، 7 أجزاء مرقّمة برموز وثائق مستقلة</td>
+</tr>
+<tr>
+<td>النطاق</td>
+<td>تعريف المنصة → مواصفات 3 منتجات → محرك الذكاء والحوكمة → معمارية البيانات → تجربة المنصة والعمليات → المعمارية المالية → الإطار القانوني</td>
+</tr>
+<tr>
+<td>الأساس الاستراتيجي</td>
+<td>42 قراراً استراتيجياً، منها 8 معتمدة و7 تحتاج تحققاً (حسب جدول الوثيقة)</td>
+</tr>
+<tr>
+<td>الجهات المستهدفة</td>
+<td>مستثمر، صاحب شركة، رائد أعمال، مؤسسة، خبير، مشترٍ/بائع</td>
+</tr>
+<tr>
+<td>المنتجات</td>
+<td>Business Diagnosis · Feasibility Studies · Valuation &amp; Deal Intelligence</td>
+</tr>
+<tr>
+<td>المستويات</td>
+<td>Intelligence · Verified · Professional</td>
+</tr>
+<tr>
+<td>نمط التشغيل</td>
+<td>AI Orchestrator + وكلاء + محركات حتمية + مدقّق مستقل + بوابة موافقة بشرية</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-2-ما-تفعله-الوثيقة-بشكل-ممتاز-يجب-الحفاظ-عليه">1.2 ما تفعله الوثيقة بشكل ممتاز (يجب الحفاظ عليه)</h2>
+<p>هذه ليست مجاملات — كل بند منها هو <strong>أصل استراتيجي حقيقي</strong> يصعب على المنافسين تقليده، ويجب أن ينتقل حرفياً إلى النسخة الجديدة:</p>
+<ol>
+<li>
+<p><strong>فصل الحساب عن الكلام.</strong> القاعدة «لا يكتب وكيل لغوي قيمة رقمية نهائية دون ربطها بمحرك حسابي أو مصدر واضح» هي الفارق العملي بين هذه المنصة وبين أي أداة "اسأل الذكاء الاصطناعي". معظم منتجات AI في هذا المجال تفشل هنا بالضبط.</p>
+</li>
+<li>
+<p><strong>فصل التدقيق عن الإنتاج.</strong> وجود <code>Independent Verification Engine</code> كطبقة مستقلة وظيفياً (Numerical / Source / Claim / Consistency / Compliance Auditors) وتحريم تجاوز نتيجتها بقرار ذاتي — هذا هو ما يمنح التقرير قيمته القانونية والتجارية.</p>
+</li>
+<li>
+<p><strong>درجات الأدلة E0–E4</strong> مع قاعدة منع التكرار الوهمي (خمسة مواقع تنقل عن وكالة واحدة = مصدر واحد). هذا حلّ نظيف لمشكلة "الوهم المعرفي" في منتجات الأبحاث.</p>
+</li>
+<li>
+<p><strong>الفصل بين أنواع القيمة</strong> (محققة / مقدّرة / محتملة مشروطة بالتنفيذ) ومنع عرض الوفورات التقديرية كأرباح. هذه القاعدة وحدها تحمي المنصة من أغلب مخاطر الادعاء التجاري.</p>
+</li>
+<li>
+<p><strong>حدود النظام المكتوبة صراحةً</strong> («ما لا تدعي المنصة القيام به»). الإفصاح المسبق عن الحدود هو ما يحوّل المخاطرة القانونية من "غش محتمل" إلى "خدمة محددة النطاق".</p>
+</li>
+<li>
+<p><strong>حتمية قابلية الإعادة (Reproducibility)</strong>: إمكان إعادة بناء نتيجة التقرير من البيانات والمنهجية والإصدارات المسجّلة. هذه هي البنية التحتية للثقة، وللدفاع في أي نزاع.</p>
+</li>
+<li>
+<p><strong>Controlled Activation</strong> — لا تُفتح قدرة تجارياً قبل جاهزيتها. هذا قرار نضج مؤسسي حقيقي، ونادر في وثائق المشاريع الناشئة.</p>
+</li>
+</ol>
+<h2 id="1-3-المشكلات-البنيوية-في-الوثيقة-ما-يجب-إصلاحه">1.3 المشكلات البنيوية في الوثيقة (ما يجب إصلاحه)</h2>
+<p>هذه ليست ملاحظات تحريرية. كل واحدة منها تترتب عليها كلفة تنفيذ حقيقية أو خطر تجاري مباشر.</p>
+<h3>(أ) الخلط بين ثلاث شركات مختلفة في وثيقة واحدة</h3>
+<p>الوثيقة تصف في الحقيقة <strong>ثلاث شركات</strong> تعمل بثلاثة نماذج تشغيل وثلاثة مستويات مخاطرة وثلاثة مستويات رأس مال، لكنها تعرضها كمنصة واحدة:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>النشاط</th>
+<th>النموذج</th>
+<th>المخاطرة</th>
+<th>رأس المال المطلوب</th>
+<th>الملاحظة</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>مصنع تحليلات</strong> (تشخيص، جدوى، تقييم)</td>
+<td>منتج/خدمة بسعر ثابت</td>
+<td>منخفضة–متوسطة</td>
+<td>منخفض</td>
+<td>قابل للإطلاق سريعاً وبهامش جيد</td>
+</tr>
+<tr>
+<td><strong>سوق فرص</strong> (اكتشاف، نشر، مطابقة مستثمرين)</td>
+<td>كتالوج + اشتراكات + تنبيهات</td>
+<td>متوسطة</td>
+<td>متوسط</td>
+<td>يحتاج مخزون فرص حقيقياً أولاً</td>
+</tr>
+<tr>
+<td><strong>دعم صفقات</strong> (غرف بيانات، وساطة، رسوم نجاح)</td>
+<td>Transaction</td>
+<td><strong>عالية — منظمة قانونياً</strong></td>
+<td>مرتفع + تراخيص</td>
+<td>مؤجّل بضرورة، لا بالاختيار</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>المشكلة:</strong> الوثيقة تعاملها كأنها قابلة للإطلاق معاً، ثم تضيف «Controlled Activation» كحل. الحل الصحيح ليس تعليق الميزات، بل <strong>تسلسل الشركات</strong>: أن تبدأ بمصنع التحليلات وحده، وتستخدمه لتوليد مخزون الفرص الذي يجعل السوق ممكناً لاحقاً. (التفصيل في الفصل 3.6.)</p>
+<h3>(ب) النطاق أكبر من قدرة أي فريق ناشئ بمرتبة أو مرتبتين</h3>
+<p>عدد المكوّنات المنفصلة المذكورة في الوثيقة:</p>
+<ul>
+<li><strong>12 محركاً</strong> في محرك الذكاء والحوكمة (AIGE-01…12)</li>
+<li><strong>14 محركاً</strong> مالياً (FIN-01…14)</li>
+<li><strong>16 محركاً</strong> قانونياً وحوكمة (LCR-01…16)</li>
+<li><strong>14 نطاقاً منطقياً</strong> (schema) في معمارية البيانات</li>
+<li><strong>18 دوراً</strong> في نموذج المستخدمين</li>
+<li><strong>7 مساحات عمل</strong> في الواجهة</li>
+<li><strong>21 خطوة</strong> في رحلة الطلب، <strong>10 بوابات</strong> موافقة</li>
+<li><strong>3 منتجات × 3 مستويات × إضافات متعددة</strong></li>
+</ul>
+<p>هذا يزيد على <strong>80 عنصراً وظيفياً مستقلاً</strong> قبل احتساب المنتجات والمستويات والإضافات. لا يستطيع فريق ناشئ بناء هذا كله في وقت واحد بأي جودة مقبولة. الوثيقة تعترف أنها «طبقات منطقية لا خدمات مستقلة»، لكنها لا تحدد <strong>أي 15% منها يمثل 80% من القيمة</strong>. غياب هذه الأولويات هو أخطر عيب في الوثيقة، لأنه يُترجم عملياً إلى شلل في التنفيذ.</p>
+<h3>(ج) غياب ثلاث وثائق حرجة — والوثيقة تعترف بذلك</h3>
+<p>في خريطة الوثيقة يُذكر صراحةً أن الأجزاء التالية <strong>لم تُدرج بعد</strong>: واجهات برمجة التطبيقات والتكاملات (APIs)، واختبارات القبول ومعايير Definition of Done، والميزانية وخارطة التنفيذ وبوابات الإطلاق.</p>
+<p>المفارقة أن هذه الثلاثة هي <strong>بالضبط</strong> ما يفصل "خطة" عن "مشروع". الوثيقة تفصّل بدقة متناهية <em>ماذا</em> سيُبنى، وتترك <em>بأي ترتيب وبأي مال وبأي فريق</em> بلا جواب.</p>
+<h3>(د) تناقضات داخلية يجب حسمها قبل التنفيذ</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>الموضوع</th>
+<th>ما تقوله الوثيقة</th>
+<th>التعارض</th>
+<th>القرار المقترح</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>تصنيف البيانات</strong></td>
+<td>4 مستويات (Public / Internal / Confidential / Restricted)</td>
+<td>5 مستويات في الجزء السابع (+ Sensitive Personal)</td>
+<td>اعتماد <strong>5 مستويات</strong> كتعريف واحد في موضع واحد</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>"42 قراراً استراتيجياً"</strong></td>
+<td>8 معتمدة + 7 تحتاج تحققاً (جدول)</td>
+<td>الرقم 42 لا يُطابق أي تعداد مفصّل في الوثيقة (42 ≠ 15)</td>
+<td>نشر <strong>سجل القرارات الـ42 مرقّماً</strong> أو تصحيح الرقم</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>مستويات الخدمة</strong></td>
+<td>Intelligence / Verified / Professional (منتجات)</td>
+<td>Investor / Business / Professional / Enterprise (اشتراكات)</td>
+<td>فصل واضح: <strong>مستوى المنتج</strong> ≠ <strong>خطة الاشتراك</strong></td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>حدود "Professional"</strong></td>
+<td>لا تعني زيارة ميدانية ولا تدقيقاً رسمياً</td>
+<td>لكن العميل قد يفهم من الاسم "خدمة مهنية معتمدة"</td>
+<td>إعادة تسمية إلى <strong><code>Professional (Expert-Reviewed)</code></strong> + إفصاح إلزامي في صفحة الشراء</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>أولوية الموقع العام</strong></td>
+<td>Public Website ضمن Essential في V1</td>
+<td>لا يمكن نشر موقع عام يقود إلى "استكشاف الفرص" قبل وجود مخزون فرص</td>
+<td>فصل <strong>الموقع التسويقي</strong> (V1) عن <strong>كتالوج الفرص</strong> (V2)</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>دور الخبير</strong></td>
+<td>«لا يعتمد عمله النهائي منفرداً»</td>
+<td>غير واضح من يعتمد، وضمن أي سقف مالي</td>
+<td>إضافة عمود <strong>Approval Authority</strong> صريح لكل دور</td>
+</tr>
+</tbody>
+</table></div>
+<h3>(هـ) عيب مفاهيمي واحد يستحق إصلاحاً جذرياً: «رحلة من 21 خطوة»</h3>
+<p>الوثيقة تصف 21 خطوة للنظام و10 بوابات موافقة. هذا دقيق هندسياً وقاتل تجارياً: كل خطوة/بوابة إضافية تعني احتمال تسرّب عميل. المشكلة ليست في الضوابط، بل في <strong>إظهارها للعميل</strong>. الحل ليس حذف الضوابط، بل <strong>إعادة تقسيمها إلى طبقتين</strong>:</p>
+<ul>
+<li><strong>الطبقة المرئية للعميل: 5 مراحل</strong> (وصف → نطاق وسعر → تنفيذ → استلام → مراجعة)</li>
+<li><strong>الطبقة الداخلية: 21 حالة و10 بوابات</strong> تعمل خلف الكواليس دون أن يراها العميل</li>
+</ul>
+<h3>(و) فجوة استراتيجية: لا يوجد عميل أول محدد</h3>
+<p>الوثيقة تخدم 6 أنواع عملاء و5 مسارات فرص و3 منتجات و9 مجالات تحليل. لا يوجد فيها جواب صريح على: <strong>من هو أول 20 عميلاً، وفي أي دولة، وبأي سعر، ولماذا يدفع الآن؟</strong> هذا ليس نقصاً في التفاصيل، بل نقص في تحديد نقطة الاختراق.</p>
+<h3>(ز) الافتراض غير المُثبت: «التمويل الذاتي»</h3>
+<p>الوثيقة تعتمد «التمويل الذاتي» كقرار استراتيجي معتمد، لكن حساب التكلفة غائب تماماً (الميزانية الرقمية «تحتاج تقديراً»). منصة بمحركات AI متعددة + مصادر بيانات مرخّصة + خبراء + امتثال قانوني في دول متعددة لا تمول نفسها من الشهر الأول. <strong>يجب أن يتحول هذا إلى فرضية قابلة للاختبار</strong>: هل يكفي بيع تشخيصات بسعر X لتغطية تكلفة إنتاج Y خلال 6 أشهر؟</p>
+<h2 id="1-4-الفجوات-العشر-الحرجة-مرتبة-حسب-الأثر-على-التنفيذ">1.4 الفجوات العشر الحرجة — مرتبة حسب الأثر على التنفيذ</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>الفجوة</th>
+<th>الأثر لو بقيت</th>
+<th>المعالجة في هذا المستند</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>لا يوجد نطاق MVP محدد</td>
+<td>بناء 80 وحدة بالتوازي، ولا شيء يعمل</td>
+<td>الفصل 3.6 + الملحق ج</td>
+</tr>
+<tr>
+<td>2</td>
+<td>لا يوجد عميل أول (ICP)</td>
+<td>منتج ممتاز بلا سوق</td>
+<td>الفصل 2.5</td>
+</tr>
+<tr>
+<td>3</td>
+<td>لا توجد ميزانية ولا تكلفة تشغيل</td>
+<td>استحالة تخطيط التمويل الذاتي</td>
+<td>الملحق د (قائمة تكاليف)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>مصفوفة الصلاحيات غير مكتملة</td>
+<td>مخاطر وصول وتعارض مصالح</td>
+<td>الجزء الرابع (كامل)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>لا يوجد سجل قرارات مرقّم</td>
+<td>لا يمكن تتبع من اعتمد ماذا</td>
+<td>الملحق ب</td>
+</tr>
+<tr>
+<td>6</td>
+<td>لا معايير قبول قابلة للقياس (DoD)</td>
+<td>جدل مع العملاء وتكلفة إعادة عمل</td>
+<td>الملحق هـ</td>
+</tr>
+<tr>
+<td>7</td>
+<td>لا يوجد نموذج تسعير رقمي</td>
+<td>استحالة اختبار الجدوى</td>
+<td>الفصل 3.5</td>
+</tr>
+<tr>
+<td>8</td>
+<td>لا فصل بين "شركة تحليلات" و"سوق صفقات"</td>
+<td>مخاطرة تنظيمية وتشتت تشغيلي</td>
+<td>الفصل 1.3(أ) + 3.6</td>
+</tr>
+<tr>
+<td>9</td>
+<td>لا قياس لجودة الأدلة على مستوى المنصة</td>
+<td>ادعاءات تتضخم بلا رقابة</td>
+<td>الفصل 3.3</td>
+</tr>
+<tr>
+<td>10</td>
+<td>لا خطة تعامل مع فشل عميل أول</td>
+<td>سمعة ومال</td>
+<td>الملحق و</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h1 id="الجزء-الثاني-المفهوم-مُعاد-صياغته">الجزء الثاني — المفهوم مُعاد صياغته</h1>
+<h2 id="2-1-الجملة-الواحدة-إذا-لم-تُقرأ-إلا-جملة-واحدة">2.1 الجملة الواحدة (إذا لم تُقرأ إلا جملة واحدة)</h2>
+<blockquote>
+<p><strong>OPPORTUNITY FACTORY منصة تُنتج قرارات اقتصادية قابلة للتوقيع — لا تقارير.</strong>
+تأخذ بيانات العميل والأدلة العامة، وتُخرج قراراً واحداً محدداً (ادخل / لا تدخل، بِع / لا تبع، بسعر كذا) مربوطاً بدليل قابل للتتبع وحساب قابل لإعادة الإنتاج وحدود مسؤولية معلنة.</p>
+</blockquote>
+<p><strong>ما الذي تغيّر عن الصياغة الأصلية؟</strong> الأصلية تقول: «منصة عالمية للاستخبارات الاقتصادية واكتشاف الفرص وصناعتها… تحوّل المعلومات إلى منتجات وخدمات قابلة للبيع». هذه جملة صحيحة وواسعة وغير قابلة للاختبار. الصياغة الجديدة تفعل ثلاثة أشياء: تحدد <strong>المخرج</strong> (قرار قابل للتوقيع)، وتحدد <strong>آلية القيمة</strong> (دليل + حساب + حدود)، وتحدد <strong>ما لا نفعله</strong> (لا نبيع أوراقاً).</p>
+<h2 id="2-2-المشكلة-الحقيقية-صياغة-دقيقة">2.2 المشكلة الحقيقية — صياغة دقيقة</h2>
+<p>ليست المشكلة «قلة المعلومات». المعلومات الاقتصادية متاحة بكثرة. المشكلة أن أمام كل قرار اقتصادي كبير تقف ثلاث فجوات:</p>
+<p><strong>الفجوة الأولى — فجوة الإسناد (Attribution Gap).</strong>
+عندما يقول تقرير «السوق ينمو 12%»، لا أحد يستطيع أن يخبرك: من قال ذلك؟ بأي منهجية؟ على أي بيانات؟ ومتى؟ النتيجة: قرارات بمليارات مبنية على أرقام لا تعرف عمرها ولا مصدرها. <strong>التكلفة: قرارات خاطئة تُنسب إلى "سوء حظ" بدل "سوء إسناد".</strong></p>
+<p><strong>الفجوة الثانية — فجوة الترجمة (Translation Gap).</strong>
+بين التقرير والقرار مسافة لا يقطعها أحد. التقرير يقول «الهوامش منخفضة». القرار يحتاج: أي هامش؟ أي منتج؟ أي عميل؟ بأي إجراء؟ بأي تكلفة؟ وبأي أثر متوقع؟ أغلب مخرجات الاستشارات تتوقف عند التشخيص، والعميل يحتاج الوصفة والجرعة والتكلفة.</p>
+<p><strong>الفجوة الثالثة — فجوة المسؤولية (Accountability Gap).</strong>
+لا أحد يوقّع. المستشار يوصي ولا يلتزم؛ الأداة تحلّل ولا تسأل؛ الذكاء الاصطناعي يجيب بثقة ويخطئ بلا عقوبة. النتيجة: القرار بلا مالك، والخطأ بلا مرجع، والتصحيح بلا مسار.</p>
+<p><strong>موقف المنصة:</strong> أن تُغلق هذه الفجوات الثلاث في <strong>مخرج واحد</strong> — ملف قرار (Decision Packet) — يحمل: الدليل، والحساب، والتوصية، والحدود، والاسم الذي وقّع.</p>
+<h2 id="2-3-ما-الذي-نبيعه-فعلاً-حزمة-القرار-بدل-التقرير">2.3 ما الذي نبيعه فعلاً — «حزمة القرار» بدل «التقرير»</h2>
+<p>هذا أهم تغيير مفاهيمي في إعادة الصياغة. الوثيقة الأصلية تقول «لا نبيع تقريراً؛ نبيع نتيجة تحليلية». جيد — لكن يجب أن يكون لهذا <strong>شكل مادي محدد</strong> يمكن تسعيره وتسليمه وقياسه.</p>
+<h3>حزمة القرار (Decision Packet) = 6 مكوّنات، لا أكثر</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>المكوّن</th>
+<th>ما يجيب عنه</th>
+<th>لماذا لا يجوز حذفه</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>السؤال</strong> (Decision Question)</td>
+<td>ما القرار المطلوب بالضبط، وبأي تاريخ؟</td>
+<td>بدونه لا يوجد معيار للنجاح</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>الأدلة</strong> (Evidence Set)</td>
+<td>ما نعرفه، بدرجة E0–E4، ومن أين</td>
+<td>بدونه لا يوجد إسناد</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>الأرقام</strong> (Calculation Trace)</td>
+<td>الحساب ومصدره وطريقة إعادة إنتاجه</td>
+<td>بدونه لا يوجد تحقق</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>التوصية</strong> (Recommendation)</td>
+<td>الخيار المُرجّح، والبديل، وشرط الانقلاب</td>
+<td>بدونه لا يوجد قرار</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>الحدود</strong> (Boundaries)</td>
+<td>ما لا نعرفه، وما لم نتحقق منه، وأين ينكسر التحليل</td>
+<td>بدونه لا توجد مسؤولية</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>التوقيع</strong> (Sign-off)</td>
+<td>من راجع، ومن اعتمد، وأي إصدار</td>
+<td>بدونه لا يوجد مالك</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>الفارق العملي:</strong> التقرير يُقاس بعدد صفحاته. حزمة القرار تُقاس بـ <strong>هل استطاع العميل أن يقرر بعد قراءتها؟</strong> هذا معيار قابل للقياس، ويمكن ربطه بعقد الخدمة.</p>
+<h3>القاعدة الحاكمة الجديدة (تحلّ محل صياغات متفرقة في الوثيقة)</h3>
+<blockquote>
+<p><strong>لا يُسلَّم مخرج لا يستطيع العميل أن يبني عليه فعلاً واحداً الأسبوع القادم.</strong></p>
+</blockquote>
+<p>كل مخرج لا ينتهي إلى فعل محدد (اطلب عرض سعر من الموردين الثلاثة / أوقف خط الإنتاج B / ابدأ دراسة الموقع) هو مخرج غير مكتمل، بغض النظر عن جودة تحليله.</p>
+<h2 id="2-4-التموضع-ما-نحن،-وما-لسنا">2.4 التموضع — ما نحن، وما لسنا</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>البديل</th>
+<th>قوته</th>
+<th>ثغرته</th>
+<th>موقعنا</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>شركات الاستشارات الكبرى</strong></td>
+<td>ثقة، وصول، منهجيات</td>
+<td>بطيئة، مكلفة، غير قابلة للتوسع، تقرير بلا ضمان</td>
+<td>نقدم 70% من القيمة بـ 10% من السعر والزمن، مع إسناد رقمي أفضل</td>
+</tr>
+<tr>
+<td><strong>مزودو البيانات</strong> (Bloomberg, Statista…)</td>
+<td>حجم بيانات هائل</td>
+<td>بيانات بلا قرار — العميل هو من يحلّل</td>
+<td>لا نبيع بيانات؛ نبيع القرار المستخرج منها</td>
+</tr>
+<tr>
+<td><strong>أدوات AI العامة</strong> (ChatGPT ونحوه)</td>
+<td>سريعة ورخيصة</td>
+<td>تخمين واثق، لا إسناد، لا مسؤولية، لا استمرارية</td>
+<td>الحساب حتمي، التدقيق مستقل، والمسؤولية موقّعة</td>
+</tr>
+<tr>
+<td><strong>بنوك الاستثمار / الوساطة</strong></td>
+<td>تنفيذ الصفقة</td>
+<td>تخدم الصفقات الكبيرة فقط</td>
+<td>نخدم ما قبل الصفقة (Pre-deal) وبعدها، لا التنفيذ</td>
+</tr>
+<tr>
+<td><strong>مكاتب دراسات الجدوى المحلية</strong></td>
+<td>معرفة محلية</td>
+<td>قوالب متكررة، جودة متفاوتة</td>
+<td>منهجية موحّدة + تدقيق مستقل + أثر قابل للقياس</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>جملة التموضع:</strong> <em>نحن الطبقة التي تحوّل البيانات والأدلة إلى قرار موقّع — بسرعة شركة تقنية، وانضباط مكتب استشارات، ومسؤولية جهة تعاقدية.</em></p>
+<h2 id="2-5-نقطة-الاختراق-العميل-الأول-يجب-حسمه-قبل-أي-كود">2.5 نقطة الاختراق — العميل الأول (يجب حسمه قبل أي كود)</h2>
+<p>الوثيقة الأصلية تخدم ستة عملاء في وقت واحد. هذا يوزّع الجهد ويُضعف كل شيء. التوصية الحادة:</p>
+<blockquote>
+<p><strong>ابدأ بمالك شركة صناعية/تجارية متوسطة (20–300 موظف) في سوق واحد، لديه مشكلة ربحية واضحة وميزانية 3,000–15,000 دولار، ويستطيع مشاركة بياناته المالية.</strong></p>
+</blockquote>
+<p>لماذا هذا العميل تحديداً؟</p>
+<ol>
+<li><strong>الألم فوري وقابل للقياس</strong> — الربحية تنخفض الآن، لا "قد تنخفض في 2030".</li>
+<li><strong>البيانات موجودة</strong> — قوائم مالية، مبيعات، مخزون، تكاليف. لا يعتمد على قواعد بيانات مرخّصة غالية.</li>
+<li><strong>العائد يمكن ربطه بالدفع</strong> — «وفّرنا X» يمكن إثباته لاحقاً، مما يفتح باب الرسوم المشروطة.</li>
+<li><strong>يولّد الأصل الاستراتيجي الثاني</strong> — كل تشخيص ينتج معرفة قطاعية حقيقية (Case Knowledge) تُستخدم لاحقاً لاكتشاف الفرص وبناء كتالوج السوق.</li>
+<li><strong>دورة بيع قصيرة</strong> — أسبوعان إلى ستة أسابيع، لا سنة.</li>
+</ol>
+<p><strong>لماذا ليس المستثمر أولاً؟</strong> لأن المستثمر لا يشتري تحليلاً عاماً؛ يشتري <strong>فرصاً مفحوصة</strong>. وتلك تحتاج مخزوناً وأدلة E3/E4 لا تتوفر في اليوم الأول. البدء بالمستثمر = البدء بأصعب منتج وأقلها دليلاً.</p>
+<hr />
+<h1 id="الجزء-الثالث-آلية-العمل">الجزء الثالث — آلية العمل</h1>
+<h2 id="3-1-المبدأ-المعماري-المُبسَّط">3.1 المبدأ المعماري المُبسَّط</h2>
+<p>الوثيقة الأصلية تصف عشر طبقات. للشرح والتنفيذ، تُختصر إلى <strong>خمس طبقات وظيفية</strong> مع الحفاظ على كل الضوابط:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th style="text-align: center;">#</th>
+<th>الطبقة</th>
+<th>ما تفعله</th>
+<th>طبيعة الخطأ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><strong>①</strong></td>
+<td>البوابة التجارية</td>
+<td>العميل يشتري «قراراً» بنطاق وسعر معلوم</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>②</strong></td>
+<td>مصنع الإنتاج</td>
+<td>وكلاء يجمعون ويحلّلون</td>
+<td><strong>احتمالي — يُخطئ</strong></td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>③</strong></td>
+<td>محركات الحقيقة</td>
+<td>حسابات حتمية قابلة لإعادة الإنتاج</td>
+<td>لا يُخطئ</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>④</strong></td>
+<td>المدقّق المستقل</td>
+<td>يفحص الأرقام والأدلة والادعاءات، وله حق الإيقاف</td>
+<td>يمنع الخطأ</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>⑤</strong></td>
+<td>بوابة الاعتماد</td>
+<td>إنسان يوقّع أو يرفض</td>
+<td>مالك القرار</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>⊕</strong></td>
+<td>الطبقة العرضية</td>
+<td>سجل الأدلة + سجل القرارات — تعبر كل الطبقات</td>
+<td>كل شيء يُسجّل</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>القاعدة الذهبية:</strong> الطبقة ② هي الوحيدة التي يُسمح لها بأن تخطئ، ولذلك لا يُسمح لها بأن تكون الأخيرة. كل رقم يمرّ من ② إلى العميل يجب أن يعبر ③ و④ وأحد في ⑤.</p>
+<h2 id="3-2-الرحلة-طبقتان-ما-يراه-العميل،-وما-يجري-داخلياً">3.2 الرحلة — طبقتان: ما يراه العميل، وما يجري داخلياً</h2>
+<h3>الطبقة الظاهرة (5 مراحل فقط)</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>المرحلة</th>
+<th>ما يحدث</th>
+<th>كم يستغرق</th>
+<th>ما يراه العميل</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1. الوصف</strong></td>
+<td>يشرح مشكلته بحرية + يرفع ما لديه</td>
+<td>10–20 دقيقة</td>
+<td>أسئلة تكيّفية، سؤال واحد في كل مرة</td>
+</tr>
+<tr>
+<td><strong>2. النطاق والسعر</strong></td>
+<td>النظام يحسب النطاق والجاهزية والسعر</td>
+<td>دقائق إلى ساعات</td>
+<td>صفحة نطاق: ما ستحصل عليه / ما لا يشمله / المدة / السعر</td>
+</tr>
+<tr>
+<td><strong>3. التنفيذ</strong></td>
+<td>وكلاء + محركات + تدقيق</td>
+<td>3–15 يوم عمل</td>
+<td>شريط تقدم + طلبات معلومات ناقصة فقط</td>
+</tr>
+<tr>
+<td><strong>4. الاستلام</strong></td>
+<td>حزمة القرار</td>
+<td>فوري</td>
+<td>الملف النهائي + تطبيق جانبي للنقاش</td>
+</tr>
+<tr>
+<td><strong>5. المراجعة</strong></td>
+<td>نافذة اعتراض وتصحيح</td>
+<td>7–14 يوماً</td>
+<td>حق الاعتراض على ادعاء محدد، لا على "الرأي"</td>
+</tr>
+</tbody>
+</table></div>
+<h3>الطبقة الداخلية (21 حالة → 7 مجموعات) — تُدار آلياً</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>المجموعة</th>
+<th>الحالات</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>[A] الاستقبال</strong></td>
+<td><code>Draft</code> → <code>Submitted</code> → <code>Intake Review</code> → <code>Scope Definition</code></td>
+</tr>
+<tr>
+<td><strong>[B] التعاقد</strong></td>
+<td><code>Awaiting Approval</code> → <code>Approved</code></td>
+</tr>
+<tr>
+<td><strong>[C] الإنتاج</strong></td>
+<td><code>In Production</code> (تخطيط → جمع → تحليل → حساب)</td>
+</tr>
+<tr>
+<td><strong>[D] التدقيق</strong></td>
+<td><code>Verification</code> (رقمي → مصدري → ادعائي → اتساق → امتثال)</td>
+</tr>
+<tr>
+<td><strong>[E] المراجعة البشرية</strong></td>
+<td><code>Expert Review</code> (إذا لزم) → <code>Final Approval</code></td>
+</tr>
+<tr>
+<td><strong>[F] التسليم</strong></td>
+<td><code>Delivered</code> → <code>Client Review</code> → <code>Accepted</code> / <code>Revision</code></td>
+</tr>
+<tr>
+<td><strong>[G] الإغلاق</strong></td>
+<td><code>Closed</code> (+ سجل التكلفة والنتيجة)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>الحالات الاستثنائية</strong> (تظهر فقط عند حدوثها): <code>On Hold</code> · <code>Awaiting Client Information</code> · <code>Compliance Blocked</code> · <code>Escalated</code> · <code>Cancelled</code> · <code>Refunded</code>.</p>
+<p><strong>القاعدة الملزمة:</strong> لا انتقال يتجاوز بوابة إلزامية. نظام إدارة الحالات هو <strong>الضابط الوحيد</strong> الذي يمنع تحوّل الضوابط إلى نصائح.</p>
+<h2 id="3-3-قلب-النظام-كيف-يُمنع-أن-يصبح-الذكاء-الاصطناعي-مصدر-خطأ؟">3.3 قلب النظام: كيف يُمنع أن يصبح الذكاء الاصطناعي مصدر خطأ؟</h2>
+<p>هذه أهم فقرة تقنية في المنصة كلها، ويجب شرحها لفريق الهندسة ولفريق البيع بنفس الوضوح.</p>
+<h3>الفصل الثلاثي</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>العنصر</th>
+<th>يجوز له</th>
+<th>لا يجوز له</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>الوكيل اللغوي (LLM)</strong></td>
+<td>قراءة، تصنيف، استخراج، صياغة، اقتراح فرضيات</td>
+<td>إنتاج رقم نهائي · اعتماد ادعاء · تجاوز مدقّق · نشر</td>
+</tr>
+<tr>
+<td><strong>المحرك الحتمي (Code)</strong></td>
+<td>كل حساب مالي/عددي، التقييم، السيناريوهات، التسعير</td>
+<td>تفسير سياقي · الحكم على جدوى فكرة</td>
+</tr>
+<tr>
+<td><strong>المدقّق المستقل</strong></td>
+<td>إيقاف التسليم · إعادة المهمة · التصعيد · الإفصاح</td>
+<td>الإنتاج · تعديل الأرقام بنفسه</td>
+</tr>
+</tbody>
+</table></div>
+<h3>درجات الأدلة — التطبيق العملي</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>الدرجة</th>
+<th>المعنى</th>
+<th>مثال</th>
+<th>ما يُبنى عليها</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>E0</strong></td>
+<td>فرضية غير متحققة</td>
+<td>«يبدو أن الطلب يرتفع»</td>
+<td>لا تُعرض إلا موسومة صراحةً كفرضية</td>
+</tr>
+<tr>
+<td><strong>E1</strong></td>
+<td>مصدر منشور معروف</td>
+<td>تقرير بنك، إحصاء رسمي</td>
+<td>تحليل أولي (Intelligence)</td>
+</tr>
+<tr>
+<td><strong>E2</strong></td>
+<td>تأكيد من مصدر مستقل ثانٍ</td>
+<td>مصدران لا يستندان إلى أصل واحد</td>
+<td>تحليل موثّق (Verified)</td>
+</tr>
+<tr>
+<td><strong>E3</strong></td>
+<td>مستند مباشر / عرض سعر / تحقق ميداني</td>
+<td>عرض سعر مورد، زيارة موقع</td>
+<td>توصية استثمارية</td>
+</tr>
+<tr>
+<td><strong>E4</strong></td>
+<td>معاملة فعلية موثّقة</td>
+<td>صفقة بيع مصنع بسعر معروف</td>
+<td>مرجع تقييم — <strong>لا يعني ضمان المستقبل</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h3>قاعدتان تمنعان الانحدار الصامت</h3>
+<ol>
+<li><strong>كل رقم في المخرج النهائي يحمل <code>calculation_id</code></strong> يشير إلى محرك وإصدار مدخلات — قابل لإعادة الإنتاج بالضبط.</li>
+<li><strong>كل ادعاء يحمل <code>claim_id</code></strong> يشير إلى أدلته ودرجته ودرجة ثقته. ادعاء بلا دليل يُحوَّل آلياً إلى «افتراض معلن»، لا يُحذف ولا يُخفى.</li>
+</ol>
+<h2 id="3-4-مثال-تنفيذي-كامل-طلب-تشخيص-شركة-walkthrough">3.4 مثال تنفيذي كامل — طلب تشخيص شركة (walkthrough)</h2>
+<p>لتوضيح آلية العمل عملياً، هذا مسار حقيقي لطلب واحد من البداية للنهاية، مع بيان من يفعل ماذا:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>الخطوة</th>
+<th>المنفّذ</th>
+<th>المخرج</th>
+<th>البوابة</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>العميل يسجّل ويصف: «مبيعاتنا ترتفع والأرباح تنخفض»</td>
+<td>العميل</td>
+<td>طلب مبدئي</td>
+<td>—</td>
+</tr>
+<tr>
+<td>2</td>
+<td>الوكيل الاستقبالي يفحص الاكتمال والمخاطر</td>
+<td><code>Intake Agent</code></td>
+<td>درجة جاهزية 62% + 4 أسئلة</td>
+<td>—</td>
+</tr>
+<tr>
+<td>3</td>
+<td>أسئلة تكيّفية (سؤال واحد كل مرة)</td>
+<td>العميل + الوكيل</td>
+<td>اكتمال 85%</td>
+<td>—</td>
+</tr>
+<tr>
+<td>4</td>
+<td>العميل يرفع: ميزان مراجعة، مبيعات 24 شهراً، قائمة عملاء</td>
+<td>العميل</td>
+<td>ملفات</td>
+<td>—</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>فحص جودة البيانات</strong></td>
+<td><code>Data Quality Engine</code></td>
+<td>3 ملفات متسقة، ملف مخزون ناقص</td>
+<td>—</td>
+</tr>
+<tr>
+<td>6</td>
+<td>إصدار النطاق والسعر</td>
+<td><code>Pricing Engine</code></td>
+<td>نطاق + سعر + مدة 9 أيام</td>
+<td><strong>موافقة العميل</strong></td>
+</tr>
+<tr>
+<td>7</td>
+<td>الدفع/العقد</td>
+<td><code>Payment Engine</code></td>
+<td>طلب مسجّل <code>ORD-2026-0142</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td>8</td>
+<td>إعداد خطة التنفيذ وتوزيع المهام</td>
+<td><code>AI Orchestrator</code></td>
+<td>7 مهام فرعية</td>
+<td>—</td>
+</tr>
+<tr>
+<td>9</td>
+<td>تحليل مالي: الهوامش، EBITDA، دورة التحويل النقدي</td>
+<td><code>Financial Analysis Agent</code> + <code>Financial Engine</code></td>
+<td>31 مؤشراً محسوباً</td>
+<td>—</td>
+</tr>
+<tr>
+<td>10</td>
+<td>تحليل تجاري: تركّز العملاء، ربحية المنتج</td>
+<td><code>Commercial Agent</code></td>
+<td>12 نتيجة</td>
+<td>—</td>
+</tr>
+<tr>
+<td>11</td>
+<td>اكتشاف الأسباب الجذرية</td>
+<td><code>Root Cause Agent</code></td>
+<td>6 فرضيات (5 مدعومة، 1 معلنة)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>12</td>
+<td><strong>إعادة حساب كل رقم مستقل</strong></td>
+<td><code>Numerical Auditor</code></td>
+<td>31/31 مطابق</td>
+<td>—</td>
+</tr>
+<tr>
+<td>13</td>
+<td><strong>فحص الادعاءات</strong></td>
+<td><code>Claim Auditor</code></td>
+<td>ادعاء واحد غير مدعوم → أُعيد كافتراض</td>
+<td>—</td>
+</tr>
+<tr>
+<td>14</td>
+<td>مراجعة خبير (لأن المستوى Verified + حساسية عالية)</td>
+<td><code>Expert</code></td>
+<td>ملاحظتان، إحداهما مقبولة</td>
+<td><strong>موافقة الخبير</strong></td>
+</tr>
+<tr>
+<td>15</td>
+<td>الاعتماد النهائي</td>
+<td><code>Quality Reviewer</code></td>
+<td><code>Approved</code></td>
+<td><strong>بوابة الاعتماد</strong></td>
+</tr>
+<tr>
+<td>16</td>
+<td>التسليم</td>
+<td>النظام</td>
+<td>حزمة قرار 24 صفحة + ملحق أدلة</td>
+<td>—</td>
+</tr>
+<tr>
+<td>17</td>
+<td>نافذة اعتراض 14 يوماً</td>
+<td>العميل</td>
+<td>لا اعتراض</td>
+<td>—</td>
+</tr>
+<tr>
+<td>18</td>
+<td>الإغلاق وتسجيل التكلفة والهامش</td>
+<td><code>Cost Engine</code></td>
+<td>تكلفة فعلية + هامش مساهمة</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>ما يجب أن يلاحظه القارئ:</strong> 18 خطوة في النظام، لكن العميل رأى <strong>5</strong>. هذا هو التصميم الصحيح: تعقيد داخلي عالٍ، سطح خارجي بسيط.</p>
+<h2 id="3-5-النموذج-التجاري-مبسّط-وقابل-للاختبار">3.5 النموذج التجاري — مبسّط وقابل للاختبار</h2>
+<p>الوثيقة الأصلية تحرّم تثبيت أسعار رقمية قبل الاختبار، وهذا صحيح. لكن ترك السعر بلا أي مرجع يجعل المنصة غير قابلة للبيع. الحل: <strong>نطاقات اختبارية موسومة صراحةً بأنها فرضيات</strong>.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>المنتج</th>
+<th>المستوى</th>
+<th>نطاق السعر الاختباري (USD)</th>
+<th>المدة</th>
+<th>نقطة الربحية</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Business Diagnosis</td>
+<td>Intelligence</td>
+<td>800 – 1,500</td>
+<td>3–5 أيام</td>
+<td>هامش ≥ 55%</td>
+</tr>
+<tr>
+<td></td>
+<td>Verified</td>
+<td>2,500 – 5,000</td>
+<td>7–12 يوماً</td>
+<td>هامش ≥ 50%</td>
+</tr>
+<tr>
+<td></td>
+<td>Expert-Reviewed</td>
+<td>6,000 – 15,000</td>
+<td>2–4 أسابيع</td>
+<td>هامش ≥ 40%</td>
+</tr>
+<tr>
+<td>Feasibility</td>
+<td>Intelligence</td>
+<td>1,200 – 2,500</td>
+<td>5–7 أيام</td>
+<td>هامش ≥ 55%</td>
+</tr>
+<tr>
+<td></td>
+<td>Verified</td>
+<td>4,000 – 9,000</td>
+<td>2–3 أسابيع</td>
+<td>هامش ≥ 45%</td>
+</tr>
+<tr>
+<td>Valuation</td>
+<td>Verified</td>
+<td>3,000 – 8,000</td>
+<td>1–2 أسابيع</td>
+<td>هامش ≥ 50%</td>
+</tr>
+<tr>
+<td></td>
+<td>Expert-Reviewed</td>
+<td>8,000 – 25,000</td>
+<td>3–6 أسابيع</td>
+<td>هامش ≥ 35%</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>القاعدة المالية الملزمة (منقولة عن الأصل):</strong> لا بيع تحت حدّ الربحية المعتمد دون استثناء موثّق باسم معتمِد.</p>
+<p><strong>المعادلة التي يجب أن يعرفها كل مندوب بيع:</strong></p>
+<pre><code>هامش المساهمة = صافي الإيراد − (تكلفة AI + تكلفة بيانات + ساعات بشرية + خبير + رسوم دفع + إعادة عمل)
+</code></pre>
+<p>الوثيقة الأصلية تعطي مثالاً افتراضياً بـ 61.7% — وهو معقول كهدف، لكن يجب أن يُقاس على أول 20 طلباً حقيقياً قبل تثبيت أي سعر.</p>
+<p><strong>مصادر الإيراد، مرتبة حسب وقت الإطلاق:</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>الموجة</th>
+<th>المصدر</th>
+<th>يعمل متى؟</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>بيع تشخيصات ودراسات جدوى</td>
+<td>فوراً بعد V1</td>
+</tr>
+<tr>
+<td>2</td>
+<td>تقييمات + مراجعات مستقلة</td>
+<td>بعد 10–20 طلباً وتكوين قاعدة مقارنات</td>
+</tr>
+<tr>
+<td>3</td>
+<td>اشتراكات مراقبة (Monitor)</td>
+<td>بعد تكوين مخزون بيانات قطاعي</td>
+</tr>
+<tr>
+<td>4</td>
+<td>ملفات فرص + مطابقة مستثمرين</td>
+<td>بعد الوصول لأدلة E2/E3 على فرص حقيقية</td>
+</tr>
+<tr>
+<td>5</td>
+<td>دعم صفقات ورسوم نجاح</td>
+<td><strong>بعد</strong> ترخيص/شريك قانوني — لا قبله</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="3-6-التسلسل-الاستراتيجي-ثلاث-موجات-بدل-إطلاق-واحد">3.6 التسلسل الاستراتيجي — ثلاث موجات بدل إطلاق واحد</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th></th>
+<th><strong>الموجة 1 (0–6 أشهر)</strong></th>
+<th><strong>الموجة 2 (6–15 شهراً)</strong></th>
+<th><strong>الموجة 3 (15–30 شهراً)</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>المنتج</strong></td>
+<td>تشخيص أعمال — مستوى Verified فقط</td>
+<td>جدوى + تقييم</td>
+<td>كتالوج فرص + مطابقة + دعم صفقات</td>
+</tr>
+<tr>
+<td><strong>العميل</strong></td>
+<td>مالك شركة صناعية/تجارية</td>
+<td>مستثمر + رائد أعمال + مؤسسة</td>
+<td>مؤسسات + صناديق + مشترين/بائعين</td>
+</tr>
+<tr>
+<td><strong>الوكلاء</strong></td>
+<td>3 وكلاء فقط</td>
+<td>6 وكلاء</td>
+<td>10+ وكلاء</td>
+</tr>
+<tr>
+<td><strong>البيانات</strong></td>
+<td>بيانات العميل + مصادر عامة</td>
+<td>+ قاعدة مقارنات قطاعية</td>
+<td>+ مصادر مرخّصة + غرف صفقات</td>
+</tr>
+<tr>
+<td><strong>المعمارية</strong></td>
+<td>قاعدة واحدة + مخططات منفصلة</td>
+<td>+ محرك تقييم</td>
+<td>+ عزل الخزائن</td>
+</tr>
+<tr>
+<td><strong>الشهادة القانونية</strong></td>
+<td>تعاقد تحليلي بسيط</td>
+<td>إفصاحات مهنية</td>
+<td>كيان/شريك مرخّص</td>
+</tr>
+<tr>
+<td><strong>المقياس</strong></td>
+<td>20 طلباً مدفوعاً · هامش ≥50%</td>
+<td>100 طلب · NPS ≥ 50</td>
+<td>كتالوج 200 فرصة · أول صفقة مغلقة</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>القاعدة الحاكمة للتسلسل:</strong> كل موجة يجب أن تُنتج <strong>الأصل</strong> الذي تحتاجه الموجة التالية. الموجة 1 لا تُنتج إيراداً فقط — تُنتج <strong>المعرفة القطاعية ومصداقية التدقيق</strong> التي تجعل الموجة 2 ممكنة.</p>
+<hr />
+<h1 id="الجزء-الرابع-الصلاحيات">الجزء الرابع — الصلاحيات</h1>
+<p>هذا هو الجزء الأكثر خطورة في المنصة كلها: نظام يوزّع بيانات عملاء وصفقات ومعلومات حساسة، ويعمل فيه وكلاء آليون يتصرفون نيابةً عن الشركة. أي خطأ هنا ليس خطأ منتج، بل حادث قانوني.</p>
+<h2 id="4-1-المبادئ-الخمسة-الحاكمة">4.1 المبادئ الخمسة الحاكمة</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>المبدأ</th>
+<th>الترجمة العملية</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>لا صلاحية بالضرورة</strong></td>
+<td>كل صلاحية يجب أن تُمنح صراحةً؛ الغياب = المنع، لا العكس</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>الصلاحية سياقية لا مطلقة</strong></td>
+<td>«يقدر يقرأ» لا تكفي — يقرأ <strong>ماذا</strong>، <strong>لمن</strong>، <strong>لأي غرض</strong>، <strong>لأي مدة</strong></td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>الفصل بين الواجبات</strong></td>
+<td>من ينتج لا يعتمد، ومن يدقق لا ينتج، ومن يوافق لا ينفّذ مالياً</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>العزل بالتصميم</strong></td>
+<td>بيانات عميل لا تظهر لعميل آخر ولا لوكيل غير مكلّف، حتى لو كان مدير نظام</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>كل شيء يُسجّل</strong></td>
+<td>لا إجراء حساس بلا أثر قابل للمراجعة، ولا صلاحية تُغيَّر بلا سجل</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="4-2-معادلة-القرار-كيف-يُحسم-هل-يُسمح؟">4.2 معادلة القرار — كيف يُحسم "هل يُسمح؟"</h2>
+<p>بدل مصفوفة ثنائية بسيطة، كل طلب وصول يُقيَّم بخمسة أبعاد <strong>معاً</strong>:</p>
+<pre><code>يُسمح  ⟺  ( الهوية صحيحة )
+        ∧ ( الدور يملك القدرة )
+        ∧ ( المهمة تُبرّر الوصول )        ← لا وصول بلا تكليف
+        ∧ ( تصنيف البيانات ≤ سقف الدور )   ← لا استثناء ضمني
+        ∧ ( حالة الاعتماد = Approved )     ← الموافقة شرط تنفيذ
+        ∧ ( المخاطرة ≤ الحد )              ← وإلا تصعيد
+</code></pre>
+
+<p>لا يُسمح بالوصول إذا سقط <strong>أي</strong> شرط من الشروط الستة، حتى لو تحققت الخمسة الأخرى.</p>
+<p><strong>مثال يوضح الفرق:</strong> محلل يملك دور <code>Analyst</code> وصلاحية <code>Read</code> على بيانات العملاء. هل يستطيع قراءة ميزانية شركة A؟
+- الدور ✔ · التصنيف ✔ · <strong>المهمة ✘</strong> (غير مكلّف بهذا الطلب) → <strong>ممنوع</strong>.
+هذه هي القيمة الحقيقية لـ ABAC فوق RBAC: الدور وحده لا يفتح بيانات.</p>
+<h2 id="4-3-حدود-البيانات-ستة-نطاقات-معزولة">4.3 حدود البيانات — ستة نطاقات معزولة</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>النطاق</th>
+<th>المحتوى</th>
+<th>من يصل</th>
+<th>شرط إضافي</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Public</code></td>
+<td>بيانات منشورة، إحصاءات</td>
+<td>الجميع</td>
+<td>احترام حقوق المصدر</td>
+</tr>
+<tr>
+<td><code>Licensed</code></td>
+<td>بيانات مرخّصة تجارياً</td>
+<td>فريق الإنتاج</td>
+<td>حدود الترخيص (استخدام/جغرافيا/إعادة توزيع)</td>
+</tr>
+<tr>
+<td><code>Client Vault</code></td>
+<td>بيانات عميل معيّن</td>
+<td>العميل + المكلّفون بطلبه</td>
+<td>تصريح صريح من العميل لكل استخدام</td>
+</tr>
+<tr>
+<td><code>Deal Vault</code></td>
+<td>صفقة وأطرافها</td>
+<td>أطراف الصفقة فقط</td>
+<td>NDA + صلاحية مستقلة لكل صفقة</td>
+</tr>
+<tr>
+<td><code>Anonymized</code></td>
+<td>مؤشرات مجهّلة</td>
+<td>فريق التحليل</td>
+<td>موافقة منفصلة عن موافقة الخدمة</td>
+</tr>
+<tr>
+<td><code>Governance</code></td>
+<td>سياسات وقواعد وإصدارات</td>
+<td>الحوكمة</td>
+<td>لا تُعامل كبيانات سوقية</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>نقطتان حاسمتان:</strong>
+1. <strong>مسؤول النظام (Administrator) لا يملك وصولاً تلقائياً</strong> إلى محتوى غرف الصفقات أو الملفات الحساسة. يملك التشغيل، لا المحتوى.
+2. <strong>موافقة العميل على الخدمة ≠ موافقة على استخدام بياناته لتطوير المعرفة المشتركة.</strong> موافقتان منفصلتان، وتُسجَّلان منفصلتين.</p>
+<h2 id="4-4-مصفوفة-الأدوار-القدرات">4.4 مصفوفة الأدوار × القدرات</h2>
+<p>الرموز: <strong>ق</strong> = قراءة · <strong>ت</strong> = تعديل/إنشاء · <strong>ع</strong> = اعتماد · <strong>—</strong> = لا صلاحية</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>الدور</th>
+<th>الطلبات</th>
+<th>المخرجات</th>
+<th>الأدلة</th>
+<th>المالية</th>
+<th>الموافقات</th>
+<th>بيانات العملاء</th>
+<th>غرف الصفقات</th>
+<th>الوكلاء</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Founder / Executive</strong></td>
+<td>ق</td>
+<td>ع</td>
+<td>ق</td>
+<td>ع (بلا سقف)</td>
+<td>ع (نهائي)</td>
+<td>ق عند الضرورة</td>
+<td>—</td>
+<td>ع (إصدارات)</td>
+</tr>
+<tr>
+<td><strong>Product Manager</strong></td>
+<td>ق</td>
+<td>ت (مسودات)</td>
+<td>ق</td>
+<td>ق</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>ق</td>
+</tr>
+<tr>
+<td><strong>Operations Manager</strong></td>
+<td>ت</td>
+<td>ق</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>ق (تشغيلي)</td>
+<td>—</td>
+<td>ق</td>
+</tr>
+<tr>
+<td><strong>Account Manager</strong></td>
+<td>ق</td>
+<td>ق</td>
+<td>—</td>
+<td>ق (عروض)</td>
+<td>—</td>
+<td>ق (عملاؤه)</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Sales</strong></td>
+<td>ت (عروض)</td>
+<td>—</td>
+<td>—</td>
+<td>ت (ضمن حد)</td>
+<td>—</td>
+<td>ق (عملاؤه)</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Analyst</strong></td>
+<td>ق</td>
+<td>ت (مسودات)</td>
+<td>ق/ت</td>
+<td>—</td>
+<td>—</td>
+<td>ق (مكلّف فقط)</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Expert (خبير)</strong></td>
+<td>ق (مهامه)</td>
+<td>ت (مخرجاته)</td>
+<td>ق (نطاقه)</td>
+<td>—</td>
+<td>—</td>
+<td>ق (نطاقه)</td>
+<td>ق (بموافقة)</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Quality Reviewer</strong></td>
+<td>ق</td>
+<td><strong>ع/رفض</strong></td>
+<td>ق</td>
+<td>—</td>
+<td><strong>ع</strong></td>
+<td>ق</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Compliance Officer</strong></td>
+<td>ق</td>
+<td>—</td>
+<td>ق</td>
+<td>—</td>
+<td><strong>حجب</strong></td>
+<td>ق</td>
+<td>ق</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Finance Officer</strong></td>
+<td>ق</td>
+<td>—</td>
+<td>—</td>
+<td><strong>ت/ع</strong></td>
+<td>ع (مالي)</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Partner (شريك)</strong></td>
+<td>ق (نطاقه)</td>
+<td>ت (مخرجاته)</td>
+<td>ق</td>
+<td>—</td>
+<td>—</td>
+<td>ق (نطاقه)</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Administrator</strong></td>
+<td>ق</td>
+<td>ت (إعدادات)</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td><strong>—</strong></td>
+<td><strong>—</strong></td>
+<td>ت (تشغيلي)</td>
+</tr>
+<tr>
+<td><strong>Individual Customer</strong></td>
+<td>ت (طلباته)</td>
+<td>ق (مخرجاته)</td>
+<td>—</td>
+<td>ق (فواتيره)</td>
+<td>—</td>
+<td>ق (بياناته)</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Business Customer</strong></td>
+<td>ت (طلباته)</td>
+<td>ق (مخرجاته)</td>
+<td>—</td>
+<td>ق (فواتيره)</td>
+<td>—</td>
+<td>ق (مؤسسته)</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Investor</strong></td>
+<td>—</td>
+<td>ق (ما اشترى)</td>
+<td>—</td>
+<td>ق</td>
+<td>—</td>
+<td>—</td>
+<td>ق (المصرّح)</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Buyer / Seller</strong></td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>ق</td>
+<td>—</td>
+<td>—</td>
+<td>ق (صفقته)</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>ثلاث قواعد لا تُخترق:</strong>
+1. <strong>الخبير لا يعتمد مخرجه النهائي.</strong> يعتمده <code>Quality Reviewer</code> أو <code>Executive</code>.
+2. <strong>المدقّق لا ينتج.</strong> إن أنتج، فقد استقلاليته.
+3. <strong>المالية لا تُعتمد من نفس من أنشأها.</strong></p>
+<h2 id="4-5-صلاحيات-الوكلاء-Agents-نظام-منفصل-تماماً-عن-البشر">4.5 صلاحيات الوكلاء (Agents) — نظام منفصل تماماً عن البشر</h2>
+<p>هذه نقطة يجب التشديد عليها: <strong>الوكيل ليس مستخدماً</strong>. لا يرث صلاحيات من كلّفه، بل يعمل ضمن ملف صلاحيات مُعرَّف مسبقاً لكل وكيل في <code>Agent Registry</code>.</p>
+<h3>مستويات الفعل (9 مستويات، تصاعدياً)</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>المستوى</th>
+<th>المعنى</th>
+<th>يحتاج موافقة؟</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>Read</code></td>
+<td>قراءة بيانات مصرّح بها</td>
+<td>لا</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>Analyze</code></td>
+<td>تحليل واستخراج نتائج</td>
+<td>لا</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>Write Draft</code></td>
+<td>إنشاء مسودة</td>
+<td>لا</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>Write Approved</code></td>
+<td>كتابة مخرج معتمد داخل نطاقه</td>
+<td>نعم (بوابة)</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>Execute Tool</code></td>
+<td>تشغيل أداة محددة (استعلام، استخراج)</td>
+<td>حسب الأداة</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>External Comm</code></td>
+<td>التواصل مع طرف خارجي</td>
+<td><strong>نعم دائماً</strong></td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>Publish</code></td>
+<td>نشر مخرج أو فرصة</td>
+<td><strong>نعم دائماً</strong></td>
+</tr>
+<tr>
+<td>8</td>
+<td><code>Financial Action</code></td>
+<td>أي إجراء مالي</td>
+<td><strong>نعم + سقف</strong></td>
+</tr>
+<tr>
+<td>9</td>
+<td><code>Administrative</code></td>
+<td>إعدادات النظام</td>
+<td><strong>لا يُمنح لأي وكيل</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h3>بطاقة صلاحيات كل وكيل (10 أسئلة إلزامية)</h3>
+<p>قبل تسجيل أي وكيل في الإنتاج، يجب أن يجيب سجل الوكلاء على عشرة أسئلة — بلا استثناء:</p>
+<ol>
+<li>ما الذي يقرأه؟ (نطاقات البيانات)</li>
+<li>ما الذي يكتبه؟ (ويكتب في أي سجل)</li>
+<li>ما الذي يحذفه؟ (<strong>الجواب الافتراضي: لا شيء</strong>)</li>
+<li>ما المصادر التي يصل إليها؟</li>
+<li>ما الأدوات التي يشغّلها؟</li>
+<li>ما الحد المالي لكل مهمة؟</li>
+<li>ما الحد الزمني / حد الاستدعاءات / حد الخطوات؟</li>
+<li>هل يتواصل خارجياً؟ (الافتراضي: لا)</li>
+<li>أي بوابة موافقة تلزمه؟</li>
+<li>أي تصنيف بيانات يحق له معالجته؟</li>
+</ol>
+<h3>المحرّمات المطلقة على كل الوكلاء</h3>
+<ul>
+<li>الوصول التلقائي إلى <code>Client Vault</code> أو <code>Deal Vault</code></li>
+<li>حذف أي سجل من سجل الأدلة</li>
+<li>تعديل صلاحياته الذاتية أو صلاحيات وكيل آخر</li>
+<li>الموافقة على مخرجه النهائي</li>
+<li>تجاوز نتيجة <code>Verification Engine</code></li>
+<li>إرسال بيانات عميل إلى نموذج خارجي دون فحص سياسة</li>
+<li>الحصول على أي صلاحية إدارية</li>
+<li>تبديل أو تعديل بيانات المصدر الأصلية بصمت</li>
+</ul>
+<h3>دورة حياة الوكيل</h3>
+<pre><code>Development → Evaluation → Shadow Mode → Production → Restricted → Suspended → Retired
+</code></pre>
+<p><strong>قاعدة الإصدارات:</strong> أي تغيير في (النموذج · التعليمات · الأدوات · الصلاحيات · المهارات · قواعد التقييم) يُنشئ <strong>إصداراً جديداً</strong> قابلاً للمقارنة والتراجع. لا استبدال صامت لإصدار إنتاجي.</p>
+<p><strong><code>Shadow Mode</code> كنقطة قوة:</strong> تشغيل الوكيل على مهام حقيقية دون التأثير على المخرجات الرسمية. هذا هو ما يسمح بإضافة وكلاء جدد بأمان — وهو أهم ميزة تشغيلية في الجزء الثالث من الوثيقة الأصلية.</p>
+<h2 id="4-6-بوابات-الموافقة-العشر-من-يعتمد-كل-بوابة">4.6 بوابات الموافقة العشر — من يعتمد كل بوابة</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>البوابة</th>
+<th>الموضوع</th>
+<th>المعتمِد</th>
+<th>إلزامية؟</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>G1</strong></td>
+<td>قبول الطلب ونطاقه</td>
+<td><code>Operations</code> أو تلقائي داخل السياسة</td>
+<td>نعم للطلبات فوق حد</td>
+</tr>
+<tr>
+<td><strong>G2</strong></td>
+<td>استخدام بيانات حساسة</td>
+<td><code>Compliance</code> + العميل</td>
+<td>نعم دائماً</td>
+</tr>
+<tr>
+<td><strong>G3</strong></td>
+<td>بدء تحليل عالي المخاطر</td>
+<td><code>Operations</code></td>
+<td>نعم</td>
+</tr>
+<tr>
+<td><strong>G4</strong></td>
+<td>مشاركة خارجية</td>
+<td><code>Compliance</code> + صاحب البيانات</td>
+<td>نعم دائماً</td>
+</tr>
+<tr>
+<td><strong>G5</strong></td>
+<td>مراجعة خبير مهنية</td>
+<td><code>Expert</code> مؤهل</td>
+<td>حسب المستوى</td>
+</tr>
+<tr>
+<td><strong>G6</strong></td>
+<td>اعتماد التقرير النهائي</td>
+<td><code>Quality Reviewer</code></td>
+<td><strong>نعم دائماً</strong></td>
+</tr>
+<tr>
+<td><strong>G7</strong></td>
+<td>نشر فرصة علنياً</td>
+<td><code>Compliance</code> + <code>Executive</code></td>
+<td><strong>نعم دائماً</strong></td>
+</tr>
+<tr>
+<td><strong>G8</strong></td>
+<td>إجراء مالي / استرداد استثنائي</td>
+<td><code>Finance</code> ضمن سقف، وإلا <code>Executive</code></td>
+<td>نعم</td>
+</tr>
+<tr>
+<td><strong>G9</strong></td>
+<td>تغيير قواعد النظام / التسعير</td>
+<td><code>Executive</code></td>
+<td><strong>نعم دائماً</strong></td>
+</tr>
+<tr>
+<td><strong>G10</strong></td>
+<td>إطلاق إصدار وكيل جديد</td>
+<td><code>Executive</code> (بعد Evals)</td>
+<td><strong>نعم دائماً</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>قاعدتان:</strong>
+- <strong>الموافقة لا تُعمَّم:</strong> لا تُستخدم موافقة قديمة لتغطية غرض جديد أو استخدام جديد للبيانات.
+- <strong>الموافقة تُسجَّل:</strong> كل موافقة تحمل معرّفاً، وطالباً، وسياسة مرجعية، ومدة صلاحية، وسبباً.</p>
+<h2 id="4-7-تفويض-الصلاحية-المالية-سقوف-صريحة">4.7 تفويض الصلاحية المالية — سقوف صريحة</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>الإجراء</th>
+<th>الحد</th>
+<th>المعتمِد</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>خصم على طلب</td>
+<td>حتى 5%</td>
+<td><code>Sales</code></td>
+</tr>
+<tr>
+<td>خصم على طلب</td>
+<td>5–15%</td>
+<td><code>Account Manager</code></td>
+</tr>
+<tr>
+<td>خصم على طلب</td>
+<td>&gt; 15%</td>
+<td><code>Executive</code></td>
+</tr>
+<tr>
+<td>بيع تحت حد الربحية</td>
+<td>أي مبلغ</td>
+<td><code>Executive</code> + سجل استثناء</td>
+</tr>
+<tr>
+<td>استرداد</td>
+<td>حتى 500 دولار</td>
+<td><code>Finance</code></td>
+</tr>
+<tr>
+<td>استرداد</td>
+<td>فوق 500 دولار</td>
+<td><code>Executive</code></td>
+</tr>
+<tr>
+<td>تعاقد خارجي / شريك</td>
+<td>أي</td>
+<td><code>Compliance</code> + <code>Executive</code></td>
+</tr>
+<tr>
+<td>إطلاق خدمة في دولة جديدة</td>
+<td>أي</td>
+<td><code>Compliance</code> + <code>Executive</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="4-8-الفصل-بين-الواجبات-Separation-of-Duties-6-قواعد-صارمة">4.8 الفصل بين الواجبات (Separation of Duties) — 6 قواعد صارمة</h2>
+<p>هذه أهم قواعد يجب أن يُفرض بعضها <strong>تقنياً</strong> لا سلوكياً:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>لا يجتمع في شخص واحد</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>إنتاج المخرج + اعتماده</td>
+</tr>
+<tr>
+<td>2</td>
+<td>التدقيق + الإنتاج في نفس الطلب</td>
+</tr>
+<tr>
+<td>3</td>
+<td>إنشاء فاتورة + اعتمادها</td>
+</tr>
+<tr>
+<td>4</td>
+<td>منح صلاحية + استخدامها</td>
+</tr>
+<tr>
+<td>5</td>
+<td>معالجة شكوى جودة + من أنتج المخرج المشكو منه</td>
+</tr>
+<tr>
+<td>6</td>
+<td>تعريف السعر + اعتماد استثناء تحت الحد</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="4-9-سجل-القرار-الحقول-الدنيا">4.9 سجل القرار — الحقول الدنيا</h2>
+<p>كل قرار جوهري (تسعير، صلاحية، نشر، استثناء، إصدار وكيل) يجب أن يُسجَّل بـ:
+<code>decision_id</code> · <code>decision_type</code> · الوصف · الخيارات المدروسة · الأدلة · تقييم المخاطر · الأثر المالي · الأثر القانوني · صاحب القرار · المعتمِد · تاريخ القرار · تاريخ السريان · تاريخ المراجعة · الإصدار</p>
+<p><strong>القاعدة:</strong> لا سعر تجاري نهائي ولا قرار مالي جوهري دون سجل يوضح أساسه وتكلفته وصاحب اعتماده.</p>
+<h2 id="4-10-حوكمة-الذكاء-الاصطناعي-ما-يجوز-وما-لا-يجوز">4.10 حوكمة الذكاء الاصطناعي — ما يجوز وما لا يجوز</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>يجوز للوكيل</th>
+<th>لا يجوز للوكيل</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>جمع معلومات من مصادر مصرّح بها</td>
+<td>تقديم تفسير قانوني ملزم</td>
+</tr>
+<tr>
+<td>رصد تغيرات تنظيمية</td>
+<td>اعتماد قرار نهائي ببدء نشاط منظّم</td>
+</tr>
+<tr>
+<td>تحليل أثر قانوني أولي</td>
+<td>الالتزام بأي مبلغ أو تقديم ضمان</td>
+</tr>
+<tr>
+<td>اقتراح تحديث سياسة</td>
+<td>تعديل السياسة أو تفعيلها</td>
+</tr>
+<tr>
+<td>إعداد مسودة عقد</td>
+<td>توقيع أو إرسال عقد</td>
+</tr>
+<tr>
+<td>كشف نقص في المستندات</td>
+<td>التواصل مع جهة رقابية</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h1 id="الجزء-الخامس-ما-يجب-إصلاحه-قبل-التنفيذ">الجزء الخامس — ما يجب إصلاحه قبل التنفيذ</h1>
+<h2 id="5-1-عشرة-قرارات-تحتاج-حسمك-لا-تحتاج-مزيد-تحليل">5.1 عشرة قرارات تحتاج حسمك (لا تحتاج مزيد تحليل)</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>القرار</th>
+<th>الافتراضي المقترح</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>العميل الأول: من؟</td>
+<td>مالك شركة صناعية/تجارية 20–300 موظف</td>
+</tr>
+<tr>
+<td>2</td>
+<td>السوق الأول: أين؟</td>
+<td>سوق واحد فقط — لا توسّع جغرافي في V1</td>
+</tr>
+<tr>
+<td>3</td>
+<td>المنتج الأول</td>
+<td>Business Diagnosis — مستوى Verified فقط</td>
+</tr>
+<tr>
+<td>4</td>
+<td>عدد الوكلاء في V1</td>
+<td>3 (استقبال · تحليل مالي/تجاري · مدقّق)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>عدد بوابات الموافقة في V1</td>
+<td>4 (النطاق · الاعتماد النهائي · النشر · المالي)</td>
+</tr>
+<tr>
+<td>6</td>
+<td>ما لا يُفتح في V1</td>
+<td>كتالوج الفرص · غرف الصفقات · المطابقة · السوق</td>
+</tr>
+<tr>
+<td>7</td>
+<td>الكيان القانوني</td>
+<td>كيان تشغيلي واحد + تعاقد تحليلي بسيط</td>
+</tr>
+<tr>
+<td>8</td>
+<td>هل يوجد مسؤول تدقيق مستقل من اليوم الأول؟</td>
+<td>نعم — بشري واحد بدوام جزئي لا يكلف كثيراً ويحمي كل شيء</td>
+</tr>
+<tr>
+<td>9</td>
+<td>حد التكلفة الأقصى للطلب الواحد (تنبيه آلي)</td>
+<td>يُحدد من تجربة أول 10 طلبات</td>
+</tr>
+<tr>
+<td>10</td>
+<td>مقياس النجاح في 6 أشهر</td>
+<td>20 طلباً مدفوعاً + هامش ≥50% + رضا ≥4/5</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="5-2-المخاطر-الخمس-التي-قد-تقتل-المشروع">5.2 المخاطر الخمس التي قد تقتل المشروع</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>الخطر</th>
+<th>لماذا خطر</th>
+<th>التخفيف</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>الانفجار المفاهيمي</strong> (بناء 80 وحدة)</td>
+<td>استنزاف المال قبل أول إيراد</td>
+<td>موجات صارمة؛ لا وحدة تُبنى قبل دليل طلب</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>الادعاء الزائد</strong></td>
+<td>ادعاء علمي/مهني غير مدعوم = مخاطرة قانونية وسمعة</td>
+<td>كل ادعاء بلا <code>claim_id</code> = يُحجب آلياً</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>بيانات العملاء</strong></td>
+<td>تسريب واحد يُنهي الثقة</td>
+<td>عزل من اليوم الأول، لا لاحقاً</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>النشاط المنظّم</strong> (وساطة/تداول/تقييم رسمي)</td>
+<td>قد يوجب ترخيصاً في الدولة</td>
+<td>حصر V1 في "تحليل" + مراجعة قانونية قبل أي منتج صفقات</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>الجودة غير المتسقة</strong></td>
+<td>أول 5 طلبات تحدد السمعة كلها</td>
+<td>تدقيق مستقل بشري إلزامي في أول 20 طلباً</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="5-3-معايير-الإنجاز-Definition-of-Done-المقترحة">5.3 معايير الإنجاز (Definition of Done) المقترحة</h2>
+<p>الوثيقة الأصلية تذكر DoD لكل منتج، لكنها غير قابلة للقياس. صياغة قابلة للاختبار:</p>
+<p><strong>طلب التشخيص لا يُسلَّم إلا إذا تحقّق:</strong>
+- [ ] كل رقم في المخرج له <code>calculation_id</code> قابل لإعادة الحساب
+- [ ] كل ادعاء جوهري له <code>claim_id</code> بدليل E1 على الأقل، أو معلن كافتراض
+- [ ] <code>Numerical Auditor</code> أعاد فحص 100% من الأرقام
+- [ ] <code>Claim Auditor</code> أعاد فحص 100% من الادعاءات في الملخص التنفيذي
+- [ ] لا توجد أرقام متعارضة بين الأقسام
+- [ ] الافتراضات والقيود موثّقة في فصل مستقل
+- [ ] التوصيات مرتبطة بأدلتها
+- [ ] مراجعة خبير بشري (لأول 20 طلباً، وبعدها حسب المخاطرة)
+- [ ] اعتماد <code>Quality Reviewer</code> موقّع
+- [ ] العميل حصل على نطاق عمل ومدة مراجعة معلنة</p>
+<hr />
+<h1 id="الملحق-أ-المسرد-الموحّد">الملحق أ — المسرد الموحّد</h1>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>المصطلح</th>
+<th>التعريف التشغيلي</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>حزمة القرار</strong> (Decision Packet)</td>
+<td>المخرج القياسي: سؤال + أدلة + حساب + توصية + حدود + توقيع</td>
+</tr>
+<tr>
+<td><strong>سجل الأدلة</strong> (Evidence Ledger)</td>
+<td>سجل لكل دليل: مصدره، درجته E0–E4، حداثته، تصحيحاته</td>
+</tr>
+<tr>
+<td><strong>سجل الادعاءات</strong> (Claim Registry)</td>
+<td>كل ادعاء مربوط بأدلته ودرجة ثقته وحالته</td>
+</tr>
+<tr>
+<td><strong>سلسلة الاشتقاق</strong> (Calculation Lineage)</td>
+<td>إمكان إعادة بناء أي رقم من مدخلاته وإصدار منهجيته</td>
+</tr>
+<tr>
+<td><strong>المدقّق المستقل</strong></td>
+<td>طبقة منفصلة وظيفياً لها حق إيقاف التسليم</td>
+</tr>
+<tr>
+<td><strong>المحرك الحتمي</strong></td>
+<td>شيفرة تُنتج الرقم، لا نموذج لغوي</td>
+</tr>
+<tr>
+<td><strong>الدرجة E0–E4</strong></td>
+<td>قوة الدليل من فرضية إلى معاملة موثّقة</td>
+</tr>
+<tr>
+<td><strong>حالة الظل</strong> (Shadow Mode)</td>
+<td>تشغيل وكيل دون تأثير على المخرجات الرسمية</td>
+</tr>
+<tr>
+<td><strong>العزل</strong> (Tenant Isolation)</td>
+<td>بيانات عميل لا تعبر إلى عميل آخر بأي مسار</td>
+</tr>
+<tr>
+<td><strong>الفصل بين الواجبات</strong></td>
+<td>لا يجتمع الإنتاج والاعتماد والتدقيق في شخص</td>
+</tr>
+<tr>
+<td><strong>التفعيل المراقَب</strong></td>
+<td>لا تُفتح قدرة تجارياً قبل جاهزيتها</td>
+</tr>
+</tbody>
+</table></div>
+<h1 id="الملحق-ب-قائمة-القرارات-التي-تحتاج-توثيقاً-بدل-42-قراراً">الملحق ب — قائمة القرارات التي تحتاج توثيقاً (بدل "42 قراراً")</h1>
+<p>الوثيقة تعلن 42 قراراً لكنها تفصّل 15 فقط. المطلوب: سجل قرارات مرقّم <code>DEC-001 … DEC-042</code> بالحقول التالية لكل قرار:
+<code>الرقم · الموضوع · القرار · الحالة (معتمد/قيد التحقق) · صاحب القرار · تاريخ الاعتماد · الأدلة · تاريخ المراجعة</code></p>
+<p><strong>القرارات الثمانية المعتمدة حالياً</strong> (من الوثيقة): الرؤية العالمية · المنتجات الثلاثة · نموذج السوق الهجين · نموذج الوكلاء والحوكمة · محرك الأدلة والتدقيق · مستويات المنتجات · التمويل الذاتي · بناء المعمارية الكاملة.</p>
+<p><strong>القرارات السبع المعلّقة:</strong> الدولة القانونية للشركة الأم · الميزانية الرقمية · مزودو الدفع · قواعد البيانات المرخّصة · أسعار المنتجات · معايير القبول التفصيلية · مؤشرات الأداء المستهدفة.</p>
+<blockquote>
+<p>ملاحظة: "التمويل الذاتي" مصنّف <strong>معتمداً</strong> بينما الميزانية "تحتاج تقديراً". لا يمكن اعتماد تمويل ذاتي بلا ميزانية. <strong>يُقترح نقل "التمويل الذاتي" إلى "قيد التحقق" حتى إقفال الميزانية.</strong></p>
+</blockquote>
+<h1 id="الملحق-ج-نطاق-MVP-الموصى-به">الملحق ج — نطاق MVP الموصى به</h1>
+<p><strong>يُبنى (≈15% من الوثيقة، يغطي ≈80% من القيمة):</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>الطبقة</th>
+<th>ما يُبنى فعلاً</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>الهوية</td>
+<td>تسجيل/دخول + أدوار أساسية (5 أدوار) + RBAC/ABAC بسيط</td>
+</tr>
+<tr>
+<td>الكتالوج</td>
+<td>منتج واحد (تشخيص) بثلاثة مستويات — لا أسعار ديناميكية</td>
+</tr>
+<tr>
+<td>الاستقبال</td>
+<td>نموذج تكيّفي + رفع ملفات + درجة اكتمال</td>
+</tr>
+<tr>
+<td>النطاق</td>
+<td>مولّد نطاق + سعر ثابت لكل مستوى + موافقة العميل</td>
+</tr>
+<tr>
+<td>الإنتاج</td>
+<td>3 وكلاء + 2 محرك حتمي (مالي + مؤشرات)</td>
+</tr>
+<tr>
+<td>التدقيق</td>
+<td>مدقّق رقمي + مدقّق ادعاءات (قواعد بسيطة)</td>
+</tr>
+<tr>
+<td>التسليم</td>
+<td>PDF مُولَّد + سجل إصدارات</td>
+</tr>
+<tr>
+<td>الحوكمة</td>
+<td>4 بوابات + سجل قرارات + Audit Log</td>
+</tr>
+<tr>
+<td>المالية</td>
+<td>تكلفة الطلب + هامش + فاتورة (مزود دفع واحد)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>لا يُبنى في V1:</strong> كتالوج الفرص · غرف الصفقات · المطابقة · الاشتراكات · السوق · الموقع العام التسويقي الكامل · التقييم · 7 مساحات عمل · الوكلاء العشرة · المحركات الـ42.</p>
+<h1 id="الملحق-د-بنود-التكلفة-التي-يجب-تقديرها-الميزانية-الغائبة">الملحق د — بنود التكلفة التي يجب تقديرها (الميزانية الغائبة)</h1>
+<p>على مستوى الطلب الواحد: تكلفة استدعاءات النماذج · استخراج المستندات · ساعات الخبير · ساعات المحلل · رسوم الدفع · سعة التخزين · تكلفة إعادة العمل.
+على مستوى المنصة شهرياً: الاستضافة · قاعدة البيانات · مراقبة · اشتراكات مصادر بيانات · أدوات · امتثال قانوني · تأمين مهني · رواتب/مكافآت.
+<strong>سؤال الاختبار:</strong> كم طلباً شهرياً تحتاج لتغطية التكلفة الثابتة عند سعر كذا وهامش كذا؟ إن كان الجواب &gt; قدرة الفريق على التسليم، فالنموذج غير قابل للتمويل الذاتي ويجب تعديل السعر أو النطاق.</p>
+<h1 id="الملحق-هـ-أسئلة-يجب-أن-تجيب-عليها-أنت،-لا-الوثيقة">الملحق هـ — أسئلة يجب أن تجيب عليها أنت، لا الوثيقة</h1>
+<ol>
+<li>ما الدولة الأولى، ولماذا هي الأولى بالذات؟</li>
+<li>من أول 10 عملاء بالاسم/الفئة، وكيف تصل إليهم؟</li>
+<li>ما الحد الأدنى للبيانات الذي تقبل به لتشخيص مفيد؟</li>
+<li>ما الحد الأقصى الذي تقبل به من عدم اليقين في تقرير مدفوع؟</li>
+<li>هل تقبل بمسؤولية مهنية محدودة (تأمين) أم بالإفصاح فقط؟</li>
+<li>من هو "المدقّق المستقل" البشري في أول سنة؟</li>
+<li>ما سياستك عند فشل طلب: استرداد كامل أم إعادة إنتاج؟</li>
+<li>هل تُصدر النتائج بالعربية والإنجليزية من اليوم الأول؟ (يضاعف تكلفة الجودة)</li>
+</ol>
+<hr />
+<h2 id="الخلاصة-في-خمس-نقاط">الخلاصة في خمس نقاط</h2>
+<ol>
+<li><strong>الوثيقة أصل استراتيجي حقيقي، لا مجرد فكرة.</strong> انضباطها في فصل "الحساب عن الكلام" و"التدقيق عن الإنتاج" و"المعلومة عن الاستنتاج" هو ميزة تنافسية يصعب تقليدها. لا تتخلَّ عنها في أي تبسيط.</li>
+<li><strong>ضعفها ليس في العمق، بل في الترتيب والاختيار.</strong> هي تصف 80 وحدة كأنها كلها ضرورية الآن. الحل: موجات ثلاث، وV1 لا يتجاوز 15% من محتواها.</li>
+<li><strong>المفهوم يحتاج جملة واحدة قابلة للاختبار:</strong> «منصة تُنتج قرارات اقتصادية قابلة للتوقيع — لا تقارير». وكل ما لا يخدم هذه الجملة يُؤجَّل.</li>
+<li><strong>آلية العمل تحتاج طبقتين:</strong> سطح خارجي من 5 مراحل يفهمه العميل، وآلة داخلية من 21 حالة و10 بوابات تحمي الجودة. لا تُعرض الآلة للعميل.</li>
+<li><strong>الصلاحيات ليست ملحقاً، بل المنتج.</strong> المنصة تبيع الثقة؛ والثقة تُبنى من: عزل البيانات + فصل الواجبات + محرّمات مطلقة على الوكلاء + سجل قرار كامل. أي تساهل هنا يلغي سبب وجود المنصة.</li>
+</ol>
+<blockquote>
+<p><strong>القاعدة الأخيرة:</strong> الوثيقة الأصلية انتهت إلى قاعدة تحكم كل شيء — «لا يتحوّل أي تصميم إلى قرار تنفيذي قبل توثيقه ومراجعته، ولا تتحوّل أي فرضية إلى حقيقة دون دليل». هذه القاعدة نفسها يجب أن تُطبَّق على الوثيقة: نطاقها، وميزانيتها، وعميلها الأول، وسعرها — كلها فرضيات تحتاج دليلاً قبل البناء.</p>
+</blockquote>
+<hr />
+<p><em>مستند تحليلي — مبني على الوثيقة المرجعية الشاملة <code>OPPORTUNITY_FACTORY_Master_Blueprint.pdf</code> (200 صفحة، 8 نوفمبر 2026). جميع الأسعار والنطاقات الزمنية الواردة هنا فرضيات اختبارية، لا قرارات تجارية معتمدة.</em></p>
+</div>
+</body>
+</html>
